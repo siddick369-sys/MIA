@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Confirmer le rendez-vous - HealthFlow{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{% url 'booking:doctor_slots' doctor.pk %}" class="text-primary-500 text-sm flex items-center gap-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        Retour
+    </a>
+</div>
+
+{% if success %}
+<!-- Success State -->
+<div class="text-center py-8">
+    <div class="w-20 h-20 bg-accent-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg class="w-10 h-10 text-accent-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+    </div>
+    <h2 class="text-xl font-bold text-gray-900 mb-2">Rendez-vous confirmé !</h2>
+    <p class="text-gray-500 text-sm mb-6">Votre rendez-vous a été enregistré avec succès.</p>
+
+    <div class="card-soft bg-white p-5 text-left mb-4">
+        <div class="space-y-3">
+            <div class="flex justify-between">
+                <span class="text-gray-400 text-sm">Médecin</span>
+                <span class="text-sm font-medium">Dr. {{ doctor.user.get_full_name }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-400 text-sm">Spécialité</span>
+                <span class="text-sm font-medium">{{ doctor.specialty }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-400 text-sm">Clinique</span>
+                <span class="text-sm font-medium">{{ doctor.clinic.name }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-400 text-sm">Date</span>
+                <span class="text-sm font-medium">{{ appointment_date|date:"l d F Y" }}</span>
+            </div>
+            <div class="flex justify-between">
+                <span class="text-gray-400 text-sm">Heure</span>
+                <span class="text-sm font-medium">{{ slot.start_time|time:"H:i" }} - {{ slot.end_time|time:"H:i" }}</span>
+            </div>
+            {% if appointment.reason %}
+            <div class="flex justify-between">
+                <span class="text-gray-400 text-sm">Motif</span>
+                <span class="text-sm font-medium">{{ appointment.reason }}</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="space-y-3">
+        <a href="{% url 'booking:my_appointments' %}" class="block w-full bg-primary-500 text-white py-3 rounded-xl font-semibold hover:bg-primary-600 transition text-center">
+            Mes rendez-vous
+        </a>
+        <a href="{% url 'home' %}" class="block w-full bg-gray-100 text-gray-700 py-3 rounded-xl font-semibold hover:bg-gray-200 transition text-center">
+            Retour à l'accueil
+        </a>
+    </div>
+</div>
+
+{% else %}
+<!-- Confirmation Form -->
+<h1 class="text-xl font-bold text-gray-900 mb-1">Confirmer le rendez-vous</h1>
+<p class="text-sm text-gray-400 mb-4">Étape 3/3 - Confirmation</p>
+
+<!-- Step Indicator -->
+<div class="flex items-center justify-center gap-2 mb-6">
+    <div class="w-8 h-1 bg-primary-500 rounded-full"></div>
+    <div class="w-8 h-1 bg-primary-500 rounded-full"></div>
+    <div class="w-8 h-1 bg-primary-500 rounded-full"></div>
+</div>
+
+<div class="card-soft bg-white p-5 mb-4">
+    <h3 class="font-semibold text-gray-900 mb-3">Récapitulatif</h3>
+    <div class="space-y-3">
+        <div class="flex justify-between">
+            <span class="text-gray-400 text-sm">Médecin</span>
+            <span class="text-sm font-medium">Dr. {{ doctor.user.get_full_name }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="text-gray-400 text-sm">Spécialité</span>
+            <span class="text-sm font-medium">{{ doctor.specialty }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="text-gray-400 text-sm">Clinique</span>
+            <span class="text-sm font-medium">{{ doctor.clinic.name }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="text-gray-400 text-sm">Date</span>
+            <span class="text-sm font-medium">{{ appointment_date|date:"l d F Y" }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="text-gray-400 text-sm">Heure</span>
+            <span class="text-sm font-medium">{{ slot.start_time|time:"H:i" }} - {{ slot.end_time|time:"H:i" }}</span>
+        </div>
+        <div class="flex justify-between">
+            <span class="text-gray-400 text-sm">Frais</span>
+            <span class="text-sm font-bold text-primary-600">{{ doctor.consultation_fee|floatformat:0 }} FCFA</span>
+        </div>
+    </div>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="date" value="{{ appointment_date|date:'Y-m-d' }}">
+
+    <div class="mb-4">
+        <label class="block text-sm font-medium text-gray-700 mb-1">Motif de consultation (optionnel)</label>
+        <textarea name="reason" rows="3" placeholder="Décrivez brièvement votre motif..."
+            class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary-300 focus:border-primary-300 outline-none transition text-sm resize-none"></textarea>
+    </div>
+
+    <button type="submit" class="w-full bg-primary-500 text-white py-3 rounded-xl font-semibold hover:bg-primary-600 transition">
+        Confirmer le rendez-vous
+    </button>
+</form>
+{% endif %}
+{% endblock %}

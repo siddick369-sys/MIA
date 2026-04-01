@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Mes rendez-vous - HealthFlow{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-between mb-4">
+    <h1 class="text-xl font-bold text-gray-900">Mes rendez-vous</h1>
+    <a href="{% url 'booking:clinics' %}" class="text-sm bg-primary-500 text-white px-4 py-2 rounded-xl hover:bg-primary-600 transition">
+        + Nouveau
+    </a>
+</div>
+
+{% if appointments %}
+<div class="space-y-3">
+    {% for apt in appointments %}
+    <div class="card-soft bg-white p-4">
+        <div class="flex items-start justify-between mb-3">
+            <div>
+                <h3 class="font-semibold text-gray-900 text-sm">Dr. {{ apt.doctor.user.get_full_name }}</h3>
+                <p class="text-xs text-gray-400">{{ apt.doctor.specialty }} - {{ apt.doctor.clinic.name }}</p>
+            </div>
+            {% if apt.status == 'pending' %}
+            <span class="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs font-medium rounded-lg">En attente</span>
+            {% elif apt.status == 'confirmed' %}
+            <span class="px-2 py-1 bg-accent-100 text-accent-700 text-xs font-medium rounded-lg">Confirmé</span>
+            {% elif apt.status == 'cancelled' %}
+            <span class="px-2 py-1 bg-red-100 text-red-700 text-xs font-medium rounded-lg">Annulé</span>
+            {% elif apt.status == 'completed' %}
+            <span class="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-medium rounded-lg">Terminé</span>
+            {% endif %}
+        </div>
+
+        <div class="flex items-center gap-4 text-sm text-gray-500 mb-3">
+            <div class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                {{ apt.date|date:"d/m/Y" }}
+            </div>
+            <div class="flex items-center gap-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                {{ apt.time_slot.start_time|time:"H:i" }} - {{ apt.time_slot.end_time|time:"H:i" }}
+            </div>
+        </div>
+
+        {% if apt.reason %}
+        <p class="text-xs text-gray-400 mb-3">{{ apt.reason }}</p>
+        {% endif %}
+
+        {% if apt.status == 'pending' or apt.status == 'confirmed' %}
+        <form method="post" action="{% url 'booking:cancel' apt.pk %}" onsubmit="return confirm('Annuler ce rendez-vous ?')">
+            {% csrf_token %}
+            <button type="submit" class="text-sm text-red-500 hover:text-red-600 font-medium">
+                Annuler le rendez-vous
+            </button>
+        </form>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-12">
+    <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+    </div>
+    <p class="text-gray-400 text-sm mb-4">Aucun rendez-vous pour le moment</p>
+    <a href="{% url 'booking:clinics' %}" class="inline-block bg-primary-500 text-white px-6 py-3 rounded-xl font-semibold hover:bg-primary-600 transition text-sm">
+        Prendre un rendez-vous
+    </a>
+</div>
+{% endif %}
+{% endblock %}
