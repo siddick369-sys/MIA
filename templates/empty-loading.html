@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-background": "#191c1d",
+                        "on-tertiary-fixed": "#3b0900",
+                        "inverse-primary": "#73d8c3",
+                        "on-primary-fixed": "#00201b",
+                        "error": "#ba1a1a",
+                        "on-surface": "#191c1d",
+                        "tertiary-fixed": "#ffdbd1",
+                        "tertiary-container": "#b25f47",
+                        "surface-tint": "#006b5c",
+                        "surface-variant": "#e1e3e3",
+                        "background": "#f8fafa",
+                        "secondary-container": "#d2e3dd",
+                        "tertiary-fixed-dim": "#ffb5a0",
+                        "primary-fixed": "#8ff5df",
+                        "surface-container-low": "#f2f4f4",
+                        "surface-container-high": "#e6e8e9",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#d5e6e0",
+                        "surface-container-highest": "#e1e3e3",
+                        "on-surface-variant": "#3e4946",
+                        "secondary-fixed-dim": "#b9cac4",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#566661",
+                        "surface-bright": "#f8fafa",
+                        "inverse-on-surface": "#eff1f1",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#005045",
+                        "primary-container": "#008573",
+                        "outline-variant": "#bdc9c5",
+                        "primary-fixed-dim": "#73d8c3",
+                        "on-secondary-fixed-variant": "#3b4a46",
+                        "on-tertiary-fixed-variant": "#77311d",
+                        "primary": "#006a5b",
+                        "inverse-surface": "#2e3131",
+                        "tertiary": "#944731",
+                        "surface-container": "#eceeee",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#52625d",
+                        "surface-dim": "#d8dada",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#fefffd",
+                        "surface": "#f8fafa",
+                        "on-tertiary-container": "#ffffff",
+                        "outline": "#6d7a76",
+                        "on-secondary-fixed": "#101e1b"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .skeleton {
+            background: linear-gradient(90deg, #eceeee 25%, #f2f4f4 50%, #eceeee 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite ease-in-out;
+        }
+        
+        @keyframes loading {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col items-center">
+    <!-- TopAppBar -->
+    <header class="bg-white dark:bg-slate-950 flex justify-between items-center w-full px-4 h-14 docked full-width top-0 sticky z-40">
+        <div class="flex items-center gap-3">
+            <button class="tap-highlight-none hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-teal-800 dark:text-teal-100" data-icon="arrow_back">arrow_back</span>
+</button>
+            <h1 class="font-['Manrope'] text-lg font-bold tracking-tight text-teal-800 dark:text-teal-100">PharmaConnect</h1>
+        </div>
+        <div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden">
+            <img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="Professional portrait of a healthcare worker in a clean clinic setting with soft clinical lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBorqrUyCnPpS2YdNBcd16LkZXXXb_GvYHbjuvgO1IcTyTNI-qD2t694Ln643ZwcQO2n8Sd2beShSEWAQLr-UDgWU6ZcVp2pzmeLzrrYbCGn4HDmgdGNfw80yvcRBymB37zKpIfXrb6RT4u13cgPjH2RUnMcIgNiiR_mVvRXPxe6XO1qf7lbeSkrFhjIkiVzpG8DDGdfihZI3gQMLZkzmekucrgGMeqT9YqZGqXonvaRo8mUVrxcvjihKT-D2TJbH88NqPnvIhc9UOv"
+            />
+        </div>
+    </header>
+    <main class="w-full max-w-[360px] px-4 pt-6 pb-20 flex flex-col gap-8">
+        <!-- Loading State Section -->
+        <section class="flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+                <h2 class="font-headline text-lg font-bold text-on-surface">Searching medicines...</h2>
+                <span class="text-xs font-medium text-primary animate-pulse">Live stock sync</span>
+            </div>
+            <!-- Bento Skeleton Grid -->
+            <div class="grid grid-cols-1 gap-4">
+                <!-- Large Featured Skeleton Card -->
+                <div class="bg-surface-container-lowest rounded-xl p-4 flex flex-col gap-3 shadow-[0_-4px_20px_rgba(25,28,29,0.04)] overflow-hidden relative">
+                    <div class="skeleton w-16 h-4 rounded-full"></div>
+                    <div class="skeleton w-3/4 h-8 rounded-lg"></div>
+                    <div class="skeleton w-full h-32 rounded-xl mt-2"></div>
+                    <div class="flex justify-between items-center mt-2">
+                        <div class="skeleton w-24 h-6 rounded-lg"></div>
+                        <div class="skeleton w-20 h-10 rounded-full"></div>
+                    </div>
+                </div>
+                <!-- Small Grid Skeletons -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-surface-container-lowest rounded-xl p-4 flex flex-col gap-2 shadow-[0_-4px_20px_rgba(25,28,29,0.04)]">
+                        <div class="skeleton w-full h-24 rounded-lg mb-2"></div>
+                        <div class="skeleton w-full h-4 rounded-md"></div>
+                        <div class="skeleton w-1/2 h-4 rounded-md"></div>
+                    </div>
+                    <div class="bg-surface-container-lowest rounded-xl p-4 flex flex-col gap-2 shadow-[0_-4px_20px_rgba(25,28,29,0.04)]">
+                        <div class="skeleton w-full h-24 rounded-lg mb-2"></div>
+                        <div class="skeleton w-full h-4 rounded-md"></div>
+                        <div class="skeleton w-1/2 h-4 rounded-md"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <hr class="border-none h-px bg-surface-container-high w-full" />
+        <!-- Empty State Section -->
+        <section class="flex flex-col items-center text-center py-8">
+            <div class="w-48 h-48 mb-6 relative">
+                <!-- Abstract "No Results" Illustration using UI elements -->
+                <div class="absolute inset-0 bg-secondary-container/20 rounded-full flex items-center justify-center">
+                    <div class="w-32 h-32 bg-white rounded-2xl shadow-lg flex items-center justify-center rotate-3 translate-y-2">
+                        <span class="material-symbols-outlined text-outline-variant text-6xl" data-icon="pill">pill</span>
+                    </div>
+                    <div class="absolute -top-2 -right-2 w-16 h-16 bg-tertiary-fixed rounded-full flex items-center justify-center -rotate-12 shadow-md">
+                        <span class="material-symbols-outlined text-on-tertiary-fixed-variant text-3xl" data-icon="search_off">search_off</span>
+                    </div>
+                    <div class="absolute bottom-4 left-0 w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center rotate-12 shadow-sm">
+                        <span class="material-symbols-outlined text-primary" data-icon="history">history</span>
+                    </div>
+                </div>
+            </div>
+            <h3 class="font-headline text-2xl font-extrabold text-on-surface tracking-tight mb-2">No results found</h3>
+            <p class="text-on-surface-variant font-body text-sm leading-relaxed px-6 mb-8">
+                We couldn't find any medicines matching your criteria. Try searching for something else or browse categories.
+            </p>
+            <button class="bg-primary text-on-primary font-bold px-8 py-3 rounded-full active:scale-95 transition-transform duration-200 flex items-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-lg" data-icon="refresh">refresh</span>
+                Try a new search
+            </button>
+            <div class="mt-8 flex flex-wrap justify-center gap-2">
+                <span class="px-3 py-1 bg-surface-container-high rounded-full text-xs font-semibold text-on-surface-variant">Paracetamol</span>
+                <span class="px-3 py-1 bg-surface-container-high rounded-full text-xs font-semibold text-on-surface-variant">Antibiotics</span>
+                <span class="px-3 py-1 bg-surface-container-high rounded-full text-xs font-semibold text-on-surface-variant">Vitamins</span>
+            </div>
+        </section>
+    </main>
+    <!-- BottomNavBar -->
+    <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_20px_rgba(25,28,29,0.04)]">
+        <a class="flex flex-col items-center justify-center bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 rounded-xl px-4 py-1 active:scale-95 transition-transform duration-200" href="#">
+            <span class="material-symbols-outlined" data-icon="search">search</span>
+            <span class="font-['Inter'] text-[0.6875rem] font-medium tracking-wide">Search</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-200" href="#">
+            <span class="material-symbols-outlined" data-icon="history">history</span>
+            <span class="font-['Inter'] text-[0.6875rem] font-medium tracking-wide">History</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-200" href="#">
+            <span class="material-symbols-outlined" data-icon="person">person</span>
+            <span class="font-['Inter'] text-[0.6875rem] font-medium tracking-wide">Profile</span>
+        </a>
+    </nav>
+</body>
+
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-background": "#191c1d",
+                        "on-tertiary-fixed": "#3b0900",
+                        "inverse-primary": "#73d8c3",
+                        "on-primary-fixed": "#00201b",
+                        "error": "#ba1a1a",
+                        "on-surface": "#191c1d",
+                        "tertiary-fixed": "#ffdbd1",
+                        "tertiary-container": "#b25f47",
+                        "surface-tint": "#006b5c",
+                        "surface-variant": "#e1e3e3",
+                        "background": "#f8fafa",
+                        "secondary-container": "#d2e3dd",
+                        "tertiary-fixed-dim": "#ffb5a0",
+                        "primary-fixed": "#8ff5df",
+                        "surface-container-low": "#f2f4f4",
+                        "surface-container-high": "#e6e8e9",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#d5e6e0",
+                        "surface-container-highest": "#e1e3e3",
+                        "on-surface-variant": "#3e4946",
+                        "secondary-fixed-dim": "#b9cac4",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#566661",
+                        "surface-bright": "#f8fafa",
+                        "inverse-on-surface": "#eff1f1",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#005045",
+                        "primary-container": "#008573",
+                        "outline-variant": "#bdc9c5",
+                        "primary-fixed-dim": "#73d8c3",
+                        "on-secondary-fixed-variant": "#3b4a46",
+                        "on-tertiary-fixed-variant": "#77311d",
+                        "primary": "#006a5b",
+                        "inverse-surface": "#2e3131",
+                        "tertiary": "#944731",
+                        "surface-container": "#eceeee",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#52625d",
+                        "surface-dim": "#d8dada",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#fefffd",
+                        "surface": "#f8fafa",
+                        "on-tertiary-container": "#ffffff",
+                        "outline": "#6d7a76",
+                        "on-secondary-fixed": "#101e1b"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .tonal-layering-via-bg-shift {
+            background-color: rgba(248, 250, 250, 0.8);
+        }
+        
+        .tap-highlight-none {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-surface font-body text-on-surface antialiased">
+    <!-- TopAppBar -->
+    <header class="bg-white dark:bg-slate-950 docked full-width top-0 sticky z-40">
+        <div class="flex justify-between items-center w-full px-4 h-14 bg-slate-50 dark:bg-slate-900">
+            <button class="tap-highlight-none hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-teal-800 dark:text-teal-100">arrow_back</span>
+</button>
+            <h1 class="font-['Manrope'] text-lg font-bold tracking-tight text-teal-800 dark:text-teal-100">PharmaConnect</h1>
+            <div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/15">
+                <img alt="Pharmacist Profile" class="w-full h-full object-cover" data-alt="Professional pharmacist profile portrait in clinical setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoN-hZwqKx7wzXkjp610aZUQUz-k7jOOEX9bfxop0fSnRFfSiwykrSnmwEdjPakm8e6He3qZ0dWRzBtF3-i0zQFqKkpVuqZjzjSJlEWxN1x-3Em8Wsde0WXsFeryBXOUhBO3jcF4tS8PeM-sow6mxLkXiCA56C7W21xVYwRBmjTD3R42G2myUbNUg6qHNq9_4bEOvrJAC5xjRQm2szS9zoaxxX7g478wISx1blH-5hRxusJrnZSIQ56UTKFSWBPrUNzWcp4cbzOXoR"
+                />
+            </div>
+        </div>
+    </header>
+    <main class="px-4 pb-24 max-w-[360px] mx-auto">
+        <!-- Search Context Header -->
+        <section class="mt-6 mb-8">
+            <div class="flex items-center gap-2 mb-1">
+                <span class="material-symbols-outlined text-primary text-sm">pill</span>
+                <span class="font-label text-[0.6875rem] font-medium tracking-wide uppercase text-on-surface-variant">Results for</span>
+            </div>
+            <h2 class="font-headline text-2xl font-extrabold text-on-surface leading-tight">Paracetamol 500mg</h2>
+            <p class="text-on-surface-variant text-sm mt-1">12 Pharmacies found near you</p>
+        </section>
+        <!-- Pharmacy Cards List -->
+        <div class="space-y-4">
+            <!-- Card 1: In Stock -->
+            <div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_20px_rgba(25,28,29,0.04)] border-b-2 border-primary-container/10">
+                <div class="flex justify-between items-start mb-3">
+                    <div class="flex-1">
+                        <h3 class="font-headline text-base font-bold text-on-surface">Pharmacy Central Yaoundé</h3>
+                        <div class="flex items-center gap-1 mt-1">
+                            <span class="material-symbols-outlined text-primary-container text-xs" style="font-variation-settings: 'FILL' 1;">location_on</span>
+                            <span class="text-xs font-label font-medium text-on-surface-variant">0.8km away</span>
+                        </div>
+                    </div>
+                    <span class="bg-primary-container/10 text-primary px-2.5 py-0.5 rounded-full text-[0.6875rem] font-bold tracking-tight uppercase">In Stock</span>
+                </div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="material-symbols-outlined text-on-surface-variant text-sm">call</span>
+                    <span class="text-sm font-['Manrope'] font-semibold text-on-surface">+237 670 123 456</span>
+                </div>
+                <button class="w-full h-12 bg-primary text-on-primary rounded-xl font-headline font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">call</span>
+                    Call Pharmacy
+                </button>
+            </div>
+            <!-- Card 2: In Stock -->
+            <div class="bg-surface-container-lowest rounded-xl p-4 shadow-[0_4px_20px_rgba(25,28,29,0.04)] border-b-2 border-primary-container/10">
+                <div class="flex justify-between items-start mb-3">
+                    <div class="flex-1">
+                        <h3 class="font-headline text-base font-bold text-on-surface">Sante Plus Medic</h3>
+                        <div class="flex items-center gap-1 mt-1">
+                            <span class="material-symbols-outlined text-primary-container text-xs" style="font-variation-settings: 'FILL' 1;">location_on</span>
+                            <span class="text-xs font-label font-medium text-on-surface-variant">1.2km away</span>
+                        </div>
+                    </div>
+                    <span class="bg-primary-container/10 text-primary px-2.5 py-0.5 rounded-full text-[0.6875rem] font-bold tracking-tight uppercase">In Stock</span>
+                </div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="material-symbols-outlined text-on-surface-variant text-sm">call</span>
+                    <span class="text-sm font-['Manrope'] font-semibold text-on-surface">+237 699 455 788</span>
+                </div>
+                <button class="w-full h-12 bg-primary text-on-primary rounded-xl font-headline font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">call</span>
+                    Call Pharmacy
+                </button>
+            </div>
+            <!-- Map Context Section (Editorial Asymmetry) -->
+            <div class="relative w-full h-40 rounded-xl overflow-hidden my-6">
+                <img alt="Nearby Pharmacies Map" class="w-full h-full object-cover" data-alt="Abstract aerial urban map view with soft teal and white color overlay and clean minimalist lines" data-location="Yaounde" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR827hSRnxZulVw1HK6OEkswso3jzi5jZ30MfK1YgW_CCe051RX50QFukRwlBzm5QHo5DyR_qYHmPpyUbfZNJaMUDMYSMsP7A2lTK8NgABuqIuOfT2-naxmtOzLOyL4B16UlaTqSoJ_hjas8t-hdh-KeLmQF7mZg-ia4IQlae6Rnlw_HDiETMRHZZ3xVHYGwEnA4noaDK8zq6obeDL1xJyM8nlnwkvJeZ3fcZQvHkx4htvYfkbja9nSuaAfadd3Dr_kSDC5E1ewMX1"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-4">
+                    <button class="bg-white/90 backdrop-blur-md px-4 py-2 rounded-full text-xs font-bold font-headline text-on-surface flex items-center gap-2 shadow-lg">
+<span class="material-symbols-outlined text-sm">map</span>
+                        View on Live Map
+                    </button>
+                </div>
+            </div>
+            <!-- Card 3: Out of Stock -->
+            <div class="bg-surface-container-low/50 rounded-xl p-4 border border-outline-variant/15 opacity-80">
+                <div class="flex justify-between items-start mb-3">
+                    <div class="flex-1">
+                        <h3 class="font-headline text-base font-bold text-on-surface/60">Pharma-Espoir Clinic</h3>
+                        <div class="flex items-center gap-1 mt-1">
+                            <span class="material-symbols-outlined text-on-surface-variant text-xs">location_on</span>
+                            <span class="text-xs font-label font-medium text-on-surface-variant">2.5km away</span>
+                        </div>
+                    </div>
+                    <span class="bg-surface-variant text-on-surface-variant px-2.5 py-0.5 rounded-full text-[0.6875rem] font-bold tracking-tight uppercase">Out of Stock</span>
+                </div>
+                <div class="flex items-center gap-2 mb-4">
+                    <span class="material-symbols-outlined text-on-surface-variant text-sm">call</span>
+                    <span class="text-sm font-['Manrope'] font-semibold text-on-surface/60">+237 671 222 333</span>
+                </div>
+                <button class="w-full h-12 bg-surface-container-highest text-on-surface-variant rounded-xl font-headline font-bold text-sm flex items-center justify-center gap-2 cursor-not-allowed">
+<span class="material-symbols-outlined text-lg">call</span>
+                    Call Pharmacy
+                </button>
+            </div>
+        </div>
+    </main>
+    <!-- BottomNavBar -->
+    <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_20px_rgba(25,28,29,0.04)]">
+        <!-- Search is Active -->
+        <a class="flex flex-col items-center justify-center bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 rounded-xl px-4 py-1 transition-transform duration-200 active:scale-95" href="#">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">search</span>
+            <span class="font-['Inter'] text-[0.6875rem] font-medium tracking-wide">Search</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:bg-slate-50 dark:hover:bg-slate-800 transition-transform duration-200 active:scale-95" href="#">
+            <span class="material-symbols-outlined">history</span>
+            <span class="font-['Inter'] text-[0.6875rem] font-medium tracking-wide">History</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:bg-slate-50 dark:hover:bg-slate-800 transition-transform duration-200 active:scale-95" href="#">
+            <span class="material-symbols-outlined">person</span>
+            <span class="font-['Inter'] text-[0.6875rem] font-medium tracking-wide">Profile</span>
+        </a>
+    </nav>
+</body>
+
+</html>

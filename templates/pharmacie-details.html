@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-background": "#191c1d",
+                        "on-tertiary-fixed": "#3b0900",
+                        "inverse-primary": "#73d8c3",
+                        "on-primary-fixed": "#00201b",
+                        "error": "#ba1a1a",
+                        "on-surface": "#191c1d",
+                        "tertiary-fixed": "#ffdbd1",
+                        "tertiary-container": "#b25f47",
+                        "surface-tint": "#006b5c",
+                        "surface-variant": "#e1e3e3",
+                        "background": "#f8fafa",
+                        "secondary-container": "#d2e3dd",
+                        "tertiary-fixed-dim": "#ffb5a0",
+                        "primary-fixed": "#8ff5df",
+                        "surface-container-low": "#f2f4f4",
+                        "surface-container-high": "#e6e8e9",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#d5e6e0",
+                        "surface-container-highest": "#e1e3e3",
+                        "on-surface-variant": "#3e4946",
+                        "secondary-fixed-dim": "#b9cac4",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#566661",
+                        "surface-bright": "#f8fafa",
+                        "inverse-on-surface": "#eff1f1",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed-variant": "#005045",
+                        "primary-container": "#008573",
+                        "outline-variant": "#bdc9c5",
+                        "primary-fixed-dim": "#73d8c3",
+                        "on-secondary-fixed-variant": "#3b4a46",
+                        "on-tertiary-fixed-variant": "#77311d",
+                        "primary": "#006a5b",
+                        "inverse-surface": "#2e3131",
+                        "tertiary": "#944731",
+                        "surface-container": "#eceeee",
+                        "on-tertiary": "#ffffff",
+                        "secondary": "#52625d",
+                        "surface-dim": "#d8dada",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#fefffd",
+                        "surface": "#f8fafa",
+                        "on-tertiary-container": "#ffffff",
+                        "outline": "#6d7a76",
+                        "on-secondary-fixed": "#101e1b"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .tonal-layering-via-bg-shift {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+        
+        .tap-highlight-none {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body max-w-[360px] mx-auto min-h-screen relative overflow-x-hidden">
+    <!-- TopAppBar -->
+    <header class="bg-white dark:bg-slate-950 docked full-width top-0 sticky z-40">
+        <div class="flex justify-between items-center w-full px-4 h-14 bg-slate-50 dark:bg-slate-900">
+            <div class="flex items-center gap-4">
+                <button class="tap-highlight-none hover:opacity-80 transition-opacity">
+<span class="material-symbols-outlined text-teal-800 dark:text-teal-100" data-icon="arrow_back">arrow_back</span>
+</button>
+                <h1 class="font-['Manrope'] text-lg font-bold tracking-tight text-teal-800 dark:text-teal-100">Pharmacy Details</h1>
+            </div>
+            <div class="w-8 h-8 rounded-full overflow-hidden border-2 border-primary-container">
+                <img alt="Pharmacist Profile" class="w-full h-full object-cover" data-alt="Portrait of a professional pharmacist in a clinical setting with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRLVZxvyoItKfOYAGm500w4ZQTL3dhaqlmAW8WskK2FtasuNSuaaV7xQ9P5MdA_C_gRX-CAMtKHgVa85UFTagLQxxMXBIaw8PlJP4z-DBgDImeb_wTteGrjfu4O_To4TLW8QtGnqRpHfn99pw-AZ3e6D9_ISFqOXJTbYa1mgaXUi4hPC1YYNSdqwuJl8RJT6lQGwWOhl3TPhrjy9luhn5ZRd9QUd_ASCoVkqwtA_d_AOyNP5X-yROafe_S2sxJcH8M9b52wUD4lowA"
+                />
+            </div>
+        </div>
+    </header>
+    <main class="pb-32">
+        <!-- Hero Section & Map -->
+        <section class="px-4 pt-6 pb-4">
+            <div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(0,106,91,0.06)]">
+                <div class="h-48 w-full relative">
+                    <!-- Map Placeholder -->
+                    <img class="w-full h-full object-cover" data-alt="High-quality minimalist map interface showing pharmacy location pin in an urban grid with clean teal accents" data-location="Yaoundé" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIP502LWC6IpXkaZFN5Y3Sv9Q7nt7xOnvirGqxf9PB04aujSRynDDzNFCMsQ0iqDXsZkcsdvF0UdHKmBIZjoLruL6VM1P13RHxn_NuEPGTu8bpMJfcGxYc6MKx72pReEetklRaTqHv_Qyl0-OZmxsw2WaiUY9-P_zFfby-Gh-6IXzvGMMWY99SZtzLhqQlTMHI3a8jOZOVSkl8CDlzRde0YNQpuTrslP2okN1YAUftPJKi4u4tJK7WYotdgP9qLgjkeE83v80JI9IB"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-t from-on-surface/40 to-transparent"></div>
+                    <div class="absolute bottom-4 left-4">
+                        <span class="bg-primary px-3 py-1 rounded-full text-white font-['Inter'] text-[0.6875rem] font-semibold tracking-wide uppercase">Open Now</span>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <div class="flex justify-between items-start mb-2">
+                        <h2 class="font-headline text-2xl font-extrabold text-primary leading-tight">Central Pharmacy</h2>
+                        <div class="flex items-center text-tertiary">
+                            <span class="material-symbols-outlined text-[1.25rem] mr-1" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="font-headline font-bold">4.8</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center text-on-surface-variant mb-4">
+                        <span class="material-symbols-outlined text-[1rem] mr-2" data-icon="location_on">location_on</span>
+                        <p class="text-sm font-medium">Bastos, Rue 1.024, Yaoundé</p>
+                    </div>
+                    <!-- Quick Info Grid -->
+                    <div class="grid grid-cols-2 gap-3 mb-6">
+                        <div class="bg-surface-container-low p-3 rounded-lg flex flex-col gap-1">
+                            <span class="font-label text-[0.6875rem] text-on-surface-variant uppercase tracking-wider">Hours</span>
+                            <span class="font-headline text-sm font-bold text-on-background">08:00 - 22:00</span>
+                        </div>
+                        <div class="bg-surface-container-low p-3 rounded-lg flex flex-col gap-1">
+                            <span class="font-label text-[0.6875rem] text-on-surface-variant uppercase tracking-wider">Distance</span>
+                            <span class="font-headline text-sm font-bold text-on-background">1.2 km away</span>
+                        </div>
+                    </div>
+                    <!-- Primary Actions -->
+                    <div class="flex gap-3">
+                        <button class="flex-1 bg-primary text-on-primary h-12 rounded-lg flex items-center justify-center gap-2 font-headline font-bold shadow-lg shadow-primary/20 active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="call" style="font-variation-settings: 'FILL' 1;">call</span>
+                            Call
+                        </button>
+                        <button class="flex-1 bg-surface-container-highest text-primary h-12 rounded-lg flex items-center justify-center gap-2 font-headline font-bold active:scale-[0.98] transition-transform">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+                            WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Inventory Header -->
+        <section class="px-4 mt-4 mb-4">
+            <div class="flex justify-between items-end">
+                <div>
+                    <h3 class="font-headline text-xl font-bold text-on-background">Available Medicines</h3>
+                    <p class="font-body text-xs text-on-surface-variant">Real-time stock from Central Pharmacy</p>
+                </div>
+                <button class="text-primary font-headline text-sm font-bold flex items-center">
+                    Filter <span class="material-symbols-outlined text-sm ml-1" data-icon="filter_list">filter_list</span>
+</button>
+            </div>
+        </section>
+        <!-- Medicine Bento Grid -->
+        <section class="px-4 grid grid-cols-1 gap-4">
+            <!-- Medicine Card 1 -->
+            <div class="bg-surface-container-lowest p-4 rounded-xl flex items-center gap-4 group">
+                <div class="w-16 h-16 bg-surface-container-high rounded-lg flex items-center justify-center overflow-hidden">
+                    <img alt="Paracetamol" class="w-full h-full object-cover" data-alt="Close up of medical blister pack on white background with clean clinical lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtFTjvEpoqEE0s-uzUnolaK0u8qWZ1SN4Y5D-ZRa2RS2MPtuPYdUgma51o1nOlG-bNK2oFlKdbMMZpRvdH2r_npz6ZgdlVyavrHJV2eKNW-ArtiVymsWGqlj9AyWXdAXxqi7pQz8ZzBBV2Qyfq9tYBaRGYnfll0LBtf7djxmm_V5hwd4k3ea0jj3yju7NmNx3I_7wbUH4tlSpJrCJbRb6lyaBHnWPEV4yV1nr6pmOkYm9HZMu2y8V15KvjDiNzVWtTKohAVg_mm1vx"
+                    />
+                </div>
+                <div class="flex-1">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-headline font-bold text-on-background">Paracetamol 500mg</h4>
+                        <span class="font-headline text-primary font-extrabold">2,500 FCFA</span>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <div class="flex items-center bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded text-[0.625rem] font-bold uppercase tracking-tighter">
+                            In Stock
+                        </div>
+                        <span class="font-label text-[0.6875rem] text-on-surface-variant">Box of 20 tabs</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Medicine Card 2 -->
+            <div class="bg-surface-container-lowest p-4 rounded-xl flex items-center gap-4">
+                <div class="w-16 h-16 bg-surface-container-high rounded-lg flex items-center justify-center overflow-hidden text-primary">
+                    <img alt="Amoxicillin" class="w-full h-full object-cover" data-alt="Amber medicine bottle with white cap in a soft bright pharmacy setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkg410377ASAXiKh95ceQb4p-eOwvuc-k7E2nnQrpUcmbWFx14_VF2K5VH5hLNDNOIGlE5DnE84fLldgB9oMGVNQr_TdV26KvdXVOd8KDOJvnERexzJWAXL9xtqoRFZVAPT2Li47yJGivSCEfPvzodPFsJ9IAP77KbS-iDaSpyC1dfcqGsBlet1ZIAP4jhBW9QerXiq4lWMX1Dyn_UKgys_R_ecL96Iw-pIMcY0lfqDREWMKW8_rTpOWwb8S8hY-SWx5H6X2-k6Z3o"
+                    />
+                </div>
+                <div class="flex-1">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-headline font-bold text-on-background">Amoxicillin 250mg</h4>
+                        <span class="font-headline text-primary font-extrabold">4,200 FCFA</span>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <div class="flex items-center bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded text-[0.625rem] font-bold uppercase tracking-tighter">
+                            In Stock
+                        </div>
+                        <span class="font-label text-[0.6875rem] text-on-surface-variant">Oral Suspension</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Medicine Card 3 (Low Stock) -->
+            <div class="bg-surface-container-lowest p-4 rounded-xl flex items-center gap-4">
+                <div class="w-16 h-16 bg-surface-container-high rounded-lg flex items-center justify-center overflow-hidden">
+                    <img alt="Artemether" class="w-full h-full object-cover" data-alt="Digital thermometer and medicine strips on a sterile surface with cool clinical tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfdu_jGb6TRA8zgaqQlHz4EzOv5ucgV5aNQ7CJxiUAIiymszvpeVfYzvWipORfI1G2WdAiAvZ65N-Uicap2OvilUKiV5Bcb05_p4XRlFO3mznGPyAO-JW_uZ7dOMhonT4qcxNdtAF1PMvvq_HGk0Q37kCAXRWDACPXbLl7_fgJA0ynl7yfePq7h54MjW3XO4RYRO7tYzMKZLgEjZoOA3zxed5afuomhF4gs8SugNz1vIpl9La2CkGsK7YfzBCYRbguPeGUe8covOK0"
+                    />
+                </div>
+                <div class="flex-1">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-headline font-bold text-on-background">Artemether 80mg</h4>
+                        <span class="font-headline text-primary font-extrabold">8,500 FCFA</span>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <div class="flex items-center bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded text-[0.625rem] font-bold uppercase tracking-tighter">
+                            Low Stock
+                        </div>
+                        <span class="font-label text-[0.6875rem] text-on-surface-variant">6 Ampoules</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Medicine Card 4 -->
+            <div class="bg-surface-container-lowest p-4 rounded-xl flex items-center gap-4">
+                <div class="w-16 h-16 bg-surface-container-high rounded-lg flex items-center justify-center overflow-hidden">
+                    <img alt="Cough Syrup" class="w-full h-full object-cover" data-alt="Close up of medical syrup pouring into a spoon with dramatic lighting and shallow depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2T_Wr8ez_k5gcEDsfKuIR6b2QOT0SWZMobxVtoyQoGFdEmo5LjX0n5NJj4PltOrZ14hoyjUg9MuWm_s6GViY6Ej7XZEZSFvJmTLVDO8j9mb2RdlSaGwqW8st9cUliOaU0jxT9Qs7azxSKKaDP2wlGxRsGh2AP-eOhTPq7LKk-WgMmTe8trolFCOZ9ll1FERfs5itOqletZQfrrVOVdkCf6tXWfXIR00YocOy1A--hD_Yhj7cJA5oiBs7lKVZ_O-bg_y-4Unz7C7lI"
+                    />
+                </div>
+                <div class="flex-1">
+                    <div class="flex justify-between items-start">
+                        <h4 class="font-headline font-bold text-on-background">Ventolin Inhaler</h4>
+                        <span class="font-headline text-primary font-extrabold">6,800 FCFA</span>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <div class="flex items-center bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded text-[0.625rem] font-bold uppercase tracking-tighter">
+                            In Stock
+                        </div>
+                        <span class="font-label text-[0.6875rem] text-on-surface-variant">100mcg/dose</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- BottomNavBar -->
+    <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_20px_rgba(25,28,29,0.04)]">
+        <a class="flex flex-col items-center justify-center bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 rounded-xl px-4 py-1 active:scale-95 transition-transform duration-200" href="#">
+            <span class="material-symbols-outlined" data-icon="search" style="font-variation-settings: 'FILL' 1;">search</span>
+            <span class="font-['Inter'] text-[0.6875rem] font-medium tracking-wide">Search</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-200" href="#">
+            <span class="material-symbols-outlined" data-icon="history">history</span>
+            <span class="font-['Inter'] text-[0.6875rem] font-medium tracking-wide">History</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-95 transition-transform duration-200" href="#">
+            <span class="material-symbols-outlined" data-icon="person">person</span>
+            <span class="font-['Inter'] text-[0.6875rem] font-medium tracking-wide">Profile</span>
+        </a>
+    </nav>
+    <!-- Floating Action Button: Quick Consultation -->
+    <button class="fixed right-6 bottom-20 w-14 h-14 rounded-full bg-primary-container text-white flex items-center justify-center shadow-[0_8px_30px_rgba(0,133,115,0.4)] z-40 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[1.75rem]" data-icon="medical_services">medical_services</span>
+</button>
+</body>
+
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Reports | PharmaConnect</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline-variant": "#bdc9c5",
+                        "on-surface-variant": "#3e4946",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#ffffff",
+                        "inverse-primary": "#73d8c3",
+                        "on-secondary-fixed": "#101e1b",
+                        "on-primary-container": "#fefffd",
+                        "inverse-on-surface": "#eff1f1",
+                        "error-container": "#ffdad6",
+                        "surface": "#f8fafa",
+                        "surface-container-high": "#e6e8e9",
+                        "surface-variant": "#e1e3e3",
+                        "on-background": "#191c1d",
+                        "tertiary": "#944731",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#b9cac4",
+                        "secondary": "#52625d",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#00201b",
+                        "tertiary-fixed-dim": "#ffb5a0",
+                        "on-tertiary-fixed": "#3b0900",
+                        "primary-fixed": "#8ff5df",
+                        "outline": "#6d7a76",
+                        "on-primary-fixed-variant": "#005045",
+                        "surface-container-low": "#f2f4f4",
+                        "surface-container-highest": "#e1e3e3",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#d2e3dd",
+                        "background": "#f8fafa",
+                        "tertiary-container": "#b25f47",
+                        "surface-bright": "#f8fafa",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-surface": "#191c1d",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#73d8c3",
+                        "inverse-surface": "#2e3131",
+                        "primary": "#006a5b",
+                        "surface-dim": "#d8dada",
+                        "secondary-fixed": "#d5e6e0",
+                        "on-tertiary-fixed-variant": "#77311d",
+                        "surface-container": "#eceeee",
+                        "on-secondary-container": "#566661",
+                        "surface-tint": "#006b5c",
+                        "on-secondary-fixed-variant": "#3b4a46",
+                        "primary-container": "#008573"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        h1,
+        h2,
+        h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface">
+    <!-- TopNavBar -->
+    <header class="fixed top-0 w-full flex justify-between items-center px-6 h-16 bg-white/80 dark:bg-teal-950/80 backdrop-blur-md z-50 border-b border-teal-50/10 shadow-sm dark:shadow-none">
+        <div class="flex items-center gap-8">
+            <span class="text-2xl font-black tracking-tight text-teal-800 dark:text-teal-300">PharmaConnect</span>
+            <div class="hidden md:flex items-center bg-surface-container-highest px-4 py-2 rounded-xl gap-3">
+                <span class="material-symbols-outlined text-outline">search</span>
+                <input class="bg-transparent border-none focus:ring-0 text-sm font-medium w-64" placeholder="Search data..." type="text" />
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="p-2 hover:bg-teal-50 dark:hover:bg-teal-900/40 transition-colors rounded-full text-teal-700 dark:text-teal-400">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+            <div class="flex items-center gap-2 pl-4 border-l border-outline-variant/30">
+                <div class="text-right hidden sm:block">
+                    <p class="text-xs font-bold text-on-surface">Dr. Kouam</p>
+                    <p class="text-[10px] text-on-surface-variant">Pharmacy Manager</p>
+                </div>
+                <span class="material-symbols-outlined text-3xl text-teal-700">account_circle</span>
+            </div>
+        </div>
+    </header>
+    <div class="flex pt-16 min-h-screen">
+        <!-- SideNavBar -->
+        <aside class="h-screen w-64 fixed left-0 top-0 hidden md:flex flex-col py-8 gap-4 border-r border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 z-40">
+            <div class="px-6 mb-8 pt-10">
+                <div class="flex items-center gap-3 mb-1">
+                    <span class="text-lg font-bold text-teal-900 dark:text-teal-100">PharmaConnect</span>
+                </div>
+                <p class="text-xs font-medium text-slate-500 uppercase tracking-widest">Clinical Portal</p>
+            </div>
+            <nav class="flex-1 px-3 space-y-1">
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:translate-x-1 transition-transform duration-200" href="#">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="text-sm font-medium">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:translate-x-1 transition-transform duration-200" href="#">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    <span class="text-sm font-medium">Orders</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:translate-x-1 transition-transform duration-200" href="#">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                    <span class="text-sm font-medium">Inventory</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:translate-x-1 transition-transform duration-200" href="#">
+                    <span class="material-symbols-outlined">group</span>
+                    <span class="text-sm font-medium">Customers</span>
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 bg-teal-100/50 dark:bg-teal-900/30 text-teal-800 dark:text-teal-200 font-semibold rounded-r-full" href="#">
+                    <span class="material-symbols-outlined">analytics</span>
+                    <span class="text-sm">Reports</span>
+                </a>
+            </nav>
+            <div class="px-6 mt-auto">
+                <button class="w-full bg-primary text-on-primary py-3 rounded-xl font-bold text-sm shadow-md flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm">add</span>
+                    New Prescription
+                </button>
+            </div>
+        </aside>
+        <!-- Main Content Canvas -->
+        <main class="flex-1 md:ml-64 p-6 md:p-10 bg-surface min-h-screen">
+            <!-- Editorial Header Section -->
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div class="space-y-1">
+                        <span class="text-[0.6875rem] font-bold tracking-[0.2em] text-primary uppercase">Analytics Performance</span>
+                        <h1 class="text-5xl md:text-6xl font-extrabold tracking-tight text-on-surface">Clinical Insights</h1>
+                        <p class="text-on-surface-variant max-w-md text-sm md:text-base">Comprehensive view of pharmacy performance, drug flow, and financial health for the current fiscal period.</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-surface-container-low p-1 rounded-xl">
+                        <button class="px-5 py-2 text-xs font-bold rounded-lg hover:bg-surface-container-highest transition-colors">Today</button>
+                        <button class="px-5 py-2 text-xs font-bold rounded-lg hover:bg-surface-container-highest transition-colors">This Week</button>
+                        <button class="px-5 py-2 text-xs font-bold bg-white text-primary shadow-sm rounded-lg">This Month</button>
+                        <button class="p-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+</button>
+                    </div>
+                </div>
+                <!-- Summary Cards: Bento Grid Style -->
+                <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-10">
+                    <!-- Revenue Card -->
+                    <div class="bg-surface-container-lowest p-6 rounded-2xl flex flex-col justify-between h-44 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] relative overflow-hidden group">
+                        <div class="z-10">
+                            <span class="text-[0.6875rem] font-bold text-on-surface-variant/60 uppercase tracking-widest block mb-1">Total Revenue</span>
+                            <h3 class="text-3xl font-black text-on-surface">1,450,200 <span class="text-sm font-medium">FCFA</span></h3>
+                        </div>
+                        <div class="z-10 flex items-center gap-2">
+                            <span class="flex items-center text-primary text-xs font-bold bg-primary-container/20 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 12.4%
+                            </span>
+                            <span class="text-[10px] text-on-surface-variant font-medium">vs last month</span>
+                        </div>
+                        <div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+                            <span class="material-symbols-outlined text-9xl">payments</span>
+                        </div>
+                    </div>
+                    <!-- Growth Card -->
+                    <div class="bg-surface-container-lowest p-6 rounded-2xl flex flex-col justify-between h-44 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)]">
+                        <div>
+                            <span class="text-[0.6875rem] font-bold text-on-surface-variant/60 uppercase tracking-widest block mb-1">Patient Growth</span>
+                            <h3 class="text-3xl font-black text-on-surface">+142</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="flex items-center text-primary text-xs font-bold bg-primary-container/20 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">person_add</span> 8.2%
+                            </span>
+                            <span class="text-[10px] text-on-surface-variant font-medium">new registrations</span>
+                        </div>
+                    </div>
+                    <!-- Top Product Card -->
+                    <div class="bg-surface-container-lowest p-6 rounded-2xl flex flex-col justify-between h-44 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] border-l-4 border-primary">
+                        <div>
+                            <span class="text-[0.6875rem] font-bold text-on-surface-variant/60 uppercase tracking-widest block mb-1">Top Product</span>
+                            <h3 class="text-xl font-bold text-on-surface leading-tight">Paracetamol 500mg</h3>
+                            <p class="text-xs font-medium text-on-surface-variant mt-1">GSK Laboratories</p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-primary">2,430 Units</span>
+                            <span class="text-[10px] text-on-surface-variant">High Demand</span>
+                        </div>
+                    </div>
+                    <!-- Alerts Card -->
+                    <div class="bg-tertiary-fixed p-6 rounded-2xl flex flex-col justify-between h-44">
+                        <div>
+                            <span class="text-[0.6875rem] font-bold text-on-tertiary-fixed-variant uppercase tracking-widest block mb-1">Critical Alerts</span>
+                            <h3 class="text-3xl font-black text-on-tertiary-fixed">04</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] font-bold text-on-tertiary-fixed-variant uppercase underline underline-offset-4 cursor-pointer">View inventory risks</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Main Data Visualization Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Sales Trend Chart -->
+                    <div class="lg:col-span-2 bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-surface-container-low">
+                        <div class="flex items-center justify-between mb-10">
+                            <div>
+                                <h2 class="text-2xl font-extrabold text-on-surface tracking-tight">Sales Trends</h2>
+                                <p class="text-sm text-on-surface-variant">Daily revenue fluctuations for May 2024</p>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-primary"></span>
+                                    <span class="text-xs font-bold text-on-surface">Revenue</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-secondary-container"></span>
+                                    <span class="text-xs font-bold text-on-surface">Target</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Mock Line Chart Visualization -->
+                        <div class="relative h-64 w-full flex items-end justify-between px-2 group">
+                            <!-- Horizontal Grid Lines -->
+                            <div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+                                <div class="w-full border-t border-slate-50"></div>
+                                <div class="w-full border-t border-slate-50"></div>
+                                <div class="w-full border-t border-slate-50"></div>
+                                <div class="w-full border-t border-slate-50"></div>
+                            </div>
+                            <!-- Simplified Chart Path Graphic -->
+                            <svg class="absolute inset-0 w-full h-full" preserveaspectratio="none">
+<path d="M0,200 Q100,180 200,190 T400,120 T600,150 T800,80 T1000,100" fill="none" stroke="#006a5b" stroke-linecap="round" stroke-width="3"></path>
+<path d="M0,200 Q100,180 200,190 T400,120 T600,150 T800,80 T1000,100 V256 H0 Z" fill="url(#grad1)" opacity="0.1"></path>
+<defs>
+<lineargradient id="grad1" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:#006a5b;stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:#006a5b;stop-opacity:0"></stop>
+</lineargradient>
+</defs>
+</svg>
+                            <!-- Date Labels -->
+                            <div class="absolute -bottom-8 w-full flex justify-between px-4 text-[10px] font-bold text-slate-400">
+                                <span>01 MAY</span>
+                                <span>08 MAY</span>
+                                <span>15 MAY</span>
+                                <span>22 MAY</span>
+                                <span>29 MAY</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Popular Medicines Bar Chart -->
+                    <div class="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-surface-container-low">
+                        <h2 class="text-2xl font-extrabold text-on-surface tracking-tight mb-2">Demand by Category</h2>
+                        <p class="text-sm text-on-surface-variant mb-8">Most sold therapeutic classes</p>
+                        <div class="space-y-6">
+                            <!-- Bar Item -->
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-on-surface">
+                                    <span>Antibiotics</span>
+                                    <span>42%</span>
+                                </div>
+                                <div class="h-3 w-full bg-surface-container-low rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary rounded-full w-[42%]"></div>
+                                </div>
+                            </div>
+                            <!-- Bar Item -->
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-on-surface">
+                                    <span>Analgesics</span>
+                                    <span>28%</span>
+                                </div>
+                                <div class="h-3 w-full bg-surface-container-low rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary-container rounded-full w-[28%]"></div>
+                                </div>
+                            </div>
+                            <!-- Bar Item -->
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-on-surface">
+                                    <span>Anti-Malarials</span>
+                                    <span>15%</span>
+                                </div>
+                                <div class="h-3 w-full bg-surface-container-low rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary rounded-full opacity-60 w-[15%]"></div>
+                                </div>
+                            </div>
+                            <!-- Bar Item -->
+                            <div class="space-y-2">
+                                <div class="flex justify-between text-xs font-bold uppercase tracking-wider text-on-surface">
+                                    <span>Vitamins</span>
+                                    <span>10%</span>
+                                </div>
+                                <div class="h-3 w-full bg-surface-container-low rounded-full overflow-hidden">
+                                    <div class="h-full bg-primary rounded-full opacity-30 w-[10%]"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Recent Transactions / Journal Style Table -->
+                <div class="mt-12 bg-white rounded-3xl overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-surface-container-low">
+                    <div class="p-8 border-b border-surface-container-low flex items-center justify-between">
+                        <h2 class="text-2xl font-extrabold text-on-surface tracking-tight">Movement Ledger</h2>
+                        <button class="flex items-center gap-2 text-primary font-bold text-xs uppercase hover:underline underline-offset-4">
+                            Export CSV <span class="material-symbols-outlined text-sm">download</span>
+</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-surface-container-low">
+                                    <th class="py-4 px-8 text-[0.6875rem] font-black text-on-surface-variant uppercase tracking-widest">Time</th>
+                                    <th class="py-4 px-8 text-[0.6875rem] font-black text-on-surface-variant uppercase tracking-widest">Drug Details</th>
+                                    <th class="py-4 px-8 text-[0.6875rem] font-black text-on-surface-variant uppercase tracking-widest">Pharmacist</th>
+                                    <th class="py-4 px-8 text-[0.6875rem] font-black text-on-surface-variant uppercase tracking-widest text-right">Value</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-surface-container-low">
+                                <tr class="hover:bg-surface transition-colors">
+                                    <td class="py-5 px-8 text-sm font-medium text-on-surface-variant">14:20 PM</td>
+                                    <td class="py-5 px-8">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded bg-primary-container/10 flex items-center justify-center">
+                                                <span class="material-symbols-outlined text-primary text-sm">pill</span>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-bold text-on-surface leading-tight">Amoxicillin 500mg</p>
+                                                <p class="text-[10px] text-on-surface-variant">Batch #45210</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-5 px-8 text-sm text-on-surface-variant font-medium">B. Atangana</td>
+                                    <td class="py-5 px-8 text-right font-black text-on-surface">12,500 FCFA</td>
+                                </tr>
+                                <tr class="hover:bg-surface transition-colors">
+                                    <td class="py-5 px-8 text-sm font-medium text-on-surface-variant">13:45 PM</td>
+                                    <td class="py-5 px-8">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded bg-primary-container/10 flex items-center justify-center">
+                                                <span class="material-symbols-outlined text-primary text-sm">vaccines</span>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-bold text-on-surface leading-tight">Ceftriaxone Inj</p>
+                                                <p class="text-[10px] text-on-surface-variant">Batch #48922</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-5 px-8 text-sm text-on-surface-variant font-medium">M. Talla</td>
+                                    <td class="py-5 px-8 text-right font-black text-on-surface">45,000 FCFA</td>
+                                </tr>
+                                <tr class="hover:bg-surface transition-colors">
+                                    <td class="py-5 px-8 text-sm font-medium text-on-surface-variant">12:10 PM</td>
+                                    <td class="py-5 px-8">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 rounded bg-primary-container/10 flex items-center justify-center">
+                                                <span class="material-symbols-outlined text-primary text-sm">medication</span>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-bold text-on-surface leading-tight">Artemether 80mg</p>
+                                                <p class="text-[10px] text-on-surface-variant">Batch #31102</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-5 px-8 text-sm text-on-surface-variant font-medium">B. Atangana</td>
+                                    <td class="py-5 px-8 text-right font-black text-on-surface">8,200 FCFA</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Footer Info -->
+                <div class="mt-20 py-10 border-t border-surface-container-low flex flex-col md:flex-row items-center justify-between gap-4">
+                    <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">© 2024 PharmaConnect Cameroon — Secure Clinical Data Network</p>
+                    <div class="flex items-center gap-6">
+                        <a class="text-[10px] font-bold text-on-surface-variant hover:text-primary transition-colors" href="#">Compliance</a>
+                        <a class="text-[10px] font-bold text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+                        <a class="text-[10px] font-bold text-on-surface-variant hover:text-primary transition-colors" href="#">System Health</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

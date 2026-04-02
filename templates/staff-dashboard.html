@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PharmaConnect - Dashboard Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-background": "#191c1d",
+              "on-tertiary-fixed": "#3b0900",
+              "inverse-primary": "#73d8c3",
+              "on-primary-fixed": "#00201b",
+              "error": "#ba1a1a",
+              "on-surface": "#191c1d",
+              "tertiary-fixed": "#ffdbd1",
+              "tertiary-container": "#b25f47",
+              "surface-tint": "#006b5c",
+              "surface-variant": "#e1e3e3",
+              "background": "#f8fafa",
+              "secondary-container": "#d2e3dd",
+              "tertiary-fixed-dim": "#ffb5a0",
+              "primary-fixed": "#8ff5df",
+              "surface-container-low": "#f2f4f4",
+              "surface-container-high": "#e6e8e9",
+              "on-secondary": "#ffffff",
+              "error-container": "#ffdad6",
+              "secondary-fixed": "#d5e6e0",
+              "surface-container-highest": "#e1e3e3",
+              "on-surface-variant": "#3e4946",
+              "secondary-fixed-dim": "#b9cac4",
+              "on-error": "#ffffff",
+              "on-secondary-container": "#566661",
+              "surface-bright": "#f8fafa",
+              "inverse-on-surface": "#eff1f1",
+              "on-error-container": "#93000a",
+              "on-primary-fixed-variant": "#005045",
+              "primary-container": "#008573",
+              "outline-variant": "#bdc9c5",
+              "primary-fixed-dim": "#73d8c3",
+              "on-secondary-fixed-variant": "#3b4a46",
+              "on-tertiary-fixed-variant": "#77311d",
+              "primary": "#006a5b",
+              "inverse-surface": "#2e3131",
+              "tertiary": "#944731",
+              "surface-container": "#eceeee",
+              "on-tertiary": "#ffffff",
+              "secondary": "#52625d",
+              "surface-dim": "#d8dada",
+              "on-primary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-container": "#fefffd",
+              "surface": "#f8fafa",
+              "on-tertiary-container": "#ffffff",
+              "outline": "#6d7a76",
+              "on-secondary-fixed": "#101e1b"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      body { font-family: 'Inter', sans-serif; }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .tonal-layering-via-bg-shift { background-color: rgba(255,255,255,0.8); }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- NavigationDrawer -->
+<aside class="hidden md:flex flex-col fixed left-0 top-0 h-full py-6 h-screen w-64 border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 z-50">
+<div class="px-6 mb-10">
+<h1 class="font-['Manrope'] text-2xl font-black text-teal-800 dark:text-teal-100">PharmaConnect</h1>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-teal-700 dark:text-teal-300 bg-white dark:bg-slate-800 rounded-lg p-3 mx-4 shadow-sm font-['Inter'] text-sm font-semibold transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 p-3 mx-4 font-['Inter'] text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventory</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 p-3 mx-4 font-['Inter'] text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span>Orders</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 p-3 mx-4 font-['Inter'] text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800/50 transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<div class="flex items-center gap-3 p-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional pharmacist profile portrait in clinical white coat with stethoscope" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjEcaOgZhU9lzUMCdgVgtGR4S5L-9fLygBYA3Nz64kZ3CqGQIaTQjHbW4qLKghxmgHbKpfbsaoWDI8Rr1-ZKNAhDOFXfivnwYYLvB_kXVLf539RxLgNnSyDXkCiobn1ob6tYlWZnlK2TvqakvkZCGeyLE62qXAqUH2MEXRi_SRM-gG4XH5nwbSR_DRN20HWd0OHofNHLdMmu9nG3sYwzSmt3OmGb-P1JLNWv_ceLJUtkkfO3OHBep7Ed28GvIl-T92m9lbpepc8Sbg"/>
+</div>
+<div>
+<p class="text-sm font-bold font-['Manrope'] text-teal-800">Central Pharmacy</p>
+<p class="text-[0.6875rem] text-slate-500 font-medium uppercase tracking-wider">Staff Dashboard</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar (Contextual for Mobile or Header) -->
+<header class="md:ml-64 flex justify-between items-center w-full px-8 h-14 sticky top-0 z-40 bg-white dark:bg-slate-950 flat-no-shadows">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-teal-800 dark:text-teal-100 cursor-pointer" data-icon="arrow_back">arrow_back</span>
+<h2 class="font-['Manrope'] text-lg font-bold tracking-tight text-teal-800 dark:text-teal-100">Dashboard Home</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined text-slate-600 hover:opacity-80 transition-opacity cursor-pointer" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-tertiary rounded-full"></span>
+</div>
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden ring-2 ring-primary-container">
+<img class="w-full h-full object-cover" data-alt="Clinical administrator avatar portrait close-up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0fTgQYO20WVPzB2ogFMi3nMfybFNSO0DhcfEH7K0ds_p2a76PacHimUW4iyhKe_omoS9dLP5mQRCEFUFWoWeGF2ur5_-CvRejS68K_Sn1XBN291DCTjm45AtZSPVieLq4fKxrqhkHUtbFTJUhX8stqoQF4dLdD8CSbfHpSGrEQvTyEydrPI9pceAJaX2c4zCdh7evGKc3-4d4lDP9D-AznBLrtmnDOBTmdtCucUafy1vepypQ89LFgGXkrWuO9JkGYVcq1UgmoHmL"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 p-8 pb-24">
+<!-- Bento Grid Hero Stats -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<!-- Total Medicines -->
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-transform duration-200 active:scale-95 group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary-fixed-dim rounded-lg text-primary">
+<span class="material-symbols-outlined" data-icon="medication" style="font-variation-settings: 'FILL' 1;">medication</span>
+</div>
+<span class="text-label-sm font-medium text-primary bg-primary-container/10 px-2 py-1 rounded">+2.4% vs last mo</span>
+</div>
+<h3 class="font-['Inter'] text-sm font-medium text-on-surface-variant mb-1">Total Medicines</h3>
+<p class="font-['Manrope'] text-3xl font-extrabold text-on-surface">1,284</p>
+<div class="mt-4 h-1 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4"></div>
+</div>
+</div>
+<!-- Low Stock Alerts -->
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-transform duration-200 active:scale-95 group border-l-4 border-tertiary">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-tertiary-fixed text-tertiary rounded-lg">
+<span class="material-symbols-outlined" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<span class="text-label-sm font-medium text-tertiary bg-tertiary-container/10 px-2 py-1 rounded">Action Required</span>
+</div>
+<h3 class="font-['Inter'] text-sm font-medium text-on-surface-variant mb-1">Low Stock Alerts</h3>
+<p class="font-['Manrope'] text-3xl font-extrabold text-on-surface">24</p>
+<p class="mt-4 text-xs text-on-surface-variant font-medium">Critical items: Insulin, Amoxicillin...</p>
+</div>
+<!-- Calls Received -->
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-transform duration-200 active:scale-95 group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-container text-secondary rounded-lg">
+<span class="material-symbols-outlined" data-icon="call" style="font-variation-settings: 'FILL' 1;">call</span>
+</div>
+<span class="text-label-sm font-medium text-on-secondary-container bg-secondary-container/30 px-2 py-1 rounded">Daily Avg: 45</span>
+</div>
+<h3 class="font-['Inter'] text-sm font-medium text-on-surface-variant mb-1">Total Calls Received</h3>
+<p class="font-['Manrope'] text-3xl font-extrabold text-on-surface">156</p>
+<div class="mt-4 flex -space-x-2">
+<div class="w-6 h-6 rounded-full border-2 border-white bg-slate-200 flex items-center justify-center text-[10px] font-bold">JD</div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-teal-100 flex items-center justify-center text-[10px] font-bold">AS</div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-orange-100 flex items-center justify-center text-[10px] font-bold">MK</div>
+<div class="w-6 h-6 rounded-full border-2 border-white bg-surface-container-high flex items-center justify-center text-[10px] font-bold text-slate-500">+12</div>
+</div>
+</div>
+</section>
+<!-- Main Body: Split Layout -->
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Left: Recent Activity Table -->
+<div class="flex-grow bg-surface-container-lowest rounded-xl overflow-hidden">
+<div class="px-6 py-5 flex justify-between items-center bg-surface-container-low/50">
+<h3 class="font-['Manrope'] font-bold text-lg text-teal-800">Recent Inventory Activity</h3>
+<button class="text-sm font-semibold text-primary hover:opacity-80 transition-opacity">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-background">
+<th class="px-6 py-4 text-[0.6875rem] font-bold text-slate-500 uppercase tracking-widest">Medicine Name</th>
+<th class="px-6 py-4 text-[0.6875rem] font-bold text-slate-500 uppercase tracking-widest">Type</th>
+<th class="px-6 py-4 text-[0.6875rem] font-bold text-slate-500 uppercase tracking-widest text-center">Qty</th>
+<th class="px-6 py-4 text-[0.6875rem] font-bold text-slate-500 uppercase tracking-widest">Status</th>
+<th class="px-6 py-4 text-[0.6875rem] font-bold text-slate-500 uppercase tracking-widest text-right">Time</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-5 font-['Inter'] font-semibold text-sm text-on-surface">Paracetamol 500mg</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">Analgesic</td>
+<td class="px-6 py-5 text-sm font-['Manrope'] font-bold text-center">450</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary-container text-on-primary-container">
+                                        In Stock
+                                    </span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant text-right">10:45 AM</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-5 font-['Inter'] font-semibold text-sm text-on-surface">Amoxicillin 250mg</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">Antibiotic</td>
+<td class="px-6 py-5 text-sm font-['Manrope'] font-bold text-center">12</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-tertiary-fixed text-tertiary">
+                                        Low Stock
+                                    </span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant text-right">09:12 AM</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-5 font-['Inter'] font-semibold text-sm text-on-surface">Lisinopril 10mg</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">Antihypertensive</td>
+<td class="px-6 py-5 text-sm font-['Manrope'] font-bold text-center">85</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary-container text-on-primary-container">
+                                        In Stock
+                                    </span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant text-right">08:50 AM</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors duration-150">
+<td class="px-6 py-5 font-['Inter'] font-semibold text-sm text-on-surface">Insulin Glargine</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">Anti-Diabetic</td>
+<td class="px-6 py-5 text-sm font-['Manrope'] font-bold text-center">0</td>
+<td class="px-6 py-5">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-error-container text-error">
+                                        Out of Stock
+                                    </span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant text-right">Yesterday</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right: Secondary Info Cards -->
+<div class="lg:w-80 space-y-6">
+<!-- Supplier Status Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl">
+<h4 class="font-['Manrope'] font-bold text-teal-800 mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="local_shipping">local_shipping</span>
+                        Upcoming Deliveries
+                    </h4>
+<div class="space-y-4">
+<div class="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-2 before:bottom-[-1rem] before:w-[2px] before:bg-primary-container/20">
+<span class="absolute left-[-4px] top-1.5 w-2.5 h-2.5 bg-primary rounded-full"></span>
+<p class="text-xs font-bold text-on-surface">MedSource Logistics</p>
+<p class="text-[0.6875rem] text-on-surface-variant">Expected: Today, 2:00 PM</p>
+</div>
+<div class="relative pl-6">
+<span class="absolute left-[-4px] top-1.5 w-2.5 h-2.5 bg-outline-variant rounded-full"></span>
+<p class="text-xs font-bold text-on-surface">Pharma-Express</p>
+<p class="text-[0.6875rem] text-on-surface-variant">Expected: Tomorrow, 10:00 AM</p>
+</div>
+</div>
+</div>
+<!-- System Health/Quick Link -->
+<div class="bg-gradient-to-br from-primary to-primary-container p-6 rounded-xl text-on-primary shadow-lg">
+<h4 class="font-['Manrope'] font-bold mb-2">Prescription Portal</h4>
+<p class="text-xs opacity-90 mb-4 leading-relaxed">Direct access to the patient database and prescription processing terminal.</p>
+<button class="w-full bg-white text-primary font-bold py-2 rounded-lg text-sm hover:bg-slate-50 transition-colors">
+                        Open Terminal
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_20px_rgba(25,28,29,0.04)]">
+<a class="flex flex-col items-center justify-center bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 rounded-xl px-4 py-1 transition-transform duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-['Inter'] text-[0.6875rem] font-medium tracking-wide">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:bg-slate-50 transition-transform duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-['Inter'] text-[0.6875rem] font-medium tracking-wide">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-4 py-1 hover:bg-slate-50 transition-transform duration-200 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Inter'] text-[0.6875rem] font-medium tracking-wide">Profile</span>
+</a>
+</nav>
+<!-- Floating Action Button - Only on Home/Dash -->
+<button class="fixed bottom-24 right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-50">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</body></html>
