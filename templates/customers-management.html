@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PharmaConnect | Customers</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline-variant": "#bdc9c5",
+                        "on-surface-variant": "#3e4946",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#ffffff",
+                        "inverse-primary": "#73d8c3",
+                        "on-secondary-fixed": "#101e1b",
+                        "on-primary-container": "#fefffd",
+                        "inverse-on-surface": "#eff1f1",
+                        "error-container": "#ffdad6",
+                        "surface": "#f8fafa",
+                        "surface-container-high": "#e6e8e9",
+                        "surface-variant": "#e1e3e3",
+                        "on-background": "#191c1d",
+                        "tertiary": "#944731",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#b9cac4",
+                        "secondary": "#52625d",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#00201b",
+                        "tertiary-fixed-dim": "#ffb5a0",
+                        "on-tertiary-fixed": "#3b0900",
+                        "primary-fixed": "#8ff5df",
+                        "outline": "#6d7a76",
+                        "on-primary-fixed-variant": "#005045",
+                        "surface-container-low": "#f2f4f4",
+                        "surface-container-highest": "#e1e3e3",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#d2e3dd",
+                        "background": "#f8fafa",
+                        "tertiary-container": "#b25f47",
+                        "surface-bright": "#f8fafa",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-surface": "#191c1d",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#73d8c3",
+                        "inverse-surface": "#2e3131",
+                        "primary": "#006a5b",
+                        "surface-dim": "#d8dada",
+                        "secondary-fixed": "#d5e6e0",
+                        "on-tertiary-fixed-variant": "#77311d",
+                        "surface-container": "#eceeee",
+                        "on-secondary-container": "#566661",
+                        "surface-tint": "#006b5c",
+                        "on-secondary-fixed-variant": "#3b4a46",
+                        "primary-container": "#008573"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .brand-font { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full flex justify-between items-center px-6 h-16 bg-white/80 dark:bg-teal-950/80 backdrop-blur-md z-50 border-b border-teal-50/10 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black tracking-tight text-teal-800 dark:text-teal-300">PharmaConnect</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:bg-teal-50 dark:hover:bg-teal-900/40 transition-colors px-3 py-1 rounded-lg text-sm font-medium" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-teal-50 dark:hover:bg-teal-900/40 transition-colors px-3 py-1 rounded-lg text-sm font-medium" href="#">Orders</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-teal-50 dark:hover:bg-teal-900/40 transition-colors px-3 py-1 rounded-lg text-sm font-medium" href="#">Inventory</a>
+<a class="text-teal-800 dark:text-teal-200 font-bold border-b-2 border-teal-600 px-3 py-1 text-sm font-medium" href="#">Customers</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-sm focus:ring-2 focus:ring-primary w-64" placeholder="Global search..." type="text"/>
+</div>
+<button class="p-2 hover:bg-teal-50 dark:hover:bg-teal-900/40 transition-colors rounded-full">
+<span class="material-symbols-outlined text-teal-700 dark:text-teal-400" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-teal-50 dark:hover:bg-teal-900/40 transition-colors rounded-full">
+<span class="material-symbols-outlined text-teal-700 dark:text-teal-400" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex h-screen w-64 fixed left-0 top-0 flex-col py-8 gap-4 border-r border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 z-40 mt-16">
+<div class="px-6 mb-4">
+<div class="flex items-center gap-3">
+<img alt="Pharmacy Manager Profile" class="w-10 h-10 rounded-full object-cover" data-alt="Close up portrait of a professional female African pharmacist in a white clinical coat smiling confidently in a pharmacy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz3DxM22gA_k65BOcG3WFEkRtF8o6-S1vrNx4vod-327PBckGqIug2Co71utOHx5RbGO8PdQbtxk4-FSzgB219YLyYdlu0pIrl3CwPRDRMfOi2xZvKPoNORzizNPDvNB6nLziCe729s8rRPNKU-iMR4IRBVSxhtJkOUgPD6A2HsatDE1RECFCpq4GYuY6SlVF3fyYqC35dvAEfVrI6fI_QHgWIMwKdssZLLrttlq70P6ZJ9ruAyJfn9er1iYiKaQgEejz9Mefn8pmE"/>
+<div>
+<p class="text-sm font-bold text-teal-900 dark:text-teal-100">Dr. Ebob Ayuk</p>
+<p class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Clinical Portal</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-sm font-medium">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-sm font-medium">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-teal-100/50 dark:bg-teal-900/30 text-teal-800 dark:text-teal-200 font-semibold rounded-r-full border-l-4 border-teal-600" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-sm font-medium">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-teal-600 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-bold text-sm shadow-md flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                New Prescription
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 mt-16 p-6 min-h-[calc(100vh-64px)] bg-surface">
+<div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-6">
+<!-- Left Side: Customer List & Management -->
+<div class="flex-1 space-y-6">
+<!-- Header & Filters Section -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight">Patients</h1>
+<p class="text-on-surface-variant text-sm mt-1">Manage customer records and medical adherence tracking.</p>
+</div>
+<div class="flex gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-sm focus:ring-2 focus:ring-primary w-full md:w-64" placeholder="Filter by name or ID..." type="text"/>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-high text-on-surface-variant rounded-lg font-semibold text-sm hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                            Filter
+                        </button>
+</div>
+</section>
+<!-- Customer Cards Bento Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+<!-- Patient Card 1 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl transition-all hover:translate-y-[-4px] cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-primary-fixed text-on-primary-fixed rounded-full flex items-center justify-center font-bold text-lg">MN</div>
+<span class="px-2 py-1 bg-primary-container text-on-primary-container text-[10px] font-bold rounded uppercase">Chronic Care</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface leading-tight">Moussa Njoya</h3>
+<p class="text-xs text-on-surface-variant font-medium">+237 671 223 884</p>
+<div class="mt-6 space-y-3 pt-4 border-t border-surface-container-low">
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Last Order</span>
+<span class="font-semibold text-on-surface">Oct 24, 2023</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Frequency</span>
+<span class="font-semibold text-primary">Bi-Weekly</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Total Orders</span>
+<span class="font-bold text-lg text-teal-800 leading-none">42</span>
+</div>
+</div>
+</div>
+<!-- Patient Card 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl transition-all hover:translate-y-[-4px] cursor-pointer group ring-2 ring-primary">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-secondary-fixed text-on-secondary-fixed rounded-full flex items-center justify-center font-bold text-lg">AB</div>
+<span class="px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold rounded uppercase">Immediate</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface leading-tight">Amina Bello</h3>
+<p class="text-xs text-on-surface-variant font-medium">+237 699 045 112</p>
+<div class="mt-6 space-y-3 pt-4 border-t border-surface-container-low">
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Last Order</span>
+<span class="font-semibold text-on-surface">Today</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Frequency</span>
+<span class="font-semibold text-primary">Occasional</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Total Orders</span>
+<span class="font-bold text-lg text-teal-800 leading-none">12</span>
+</div>
+</div>
+</div>
+<!-- Patient Card 3 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl transition-all hover:translate-y-[-4px] cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-surface-container-high text-on-surface-variant rounded-full flex items-center justify-center font-bold text-lg">FK</div>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-bold rounded uppercase">Standard</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface leading-tight">Francis Kwedi</h3>
+<p class="text-xs text-on-surface-variant font-medium">+237 677 312 908</p>
+<div class="mt-6 space-y-3 pt-4 border-t border-surface-container-low">
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Last Order</span>
+<span class="font-semibold text-on-surface">Sept 12, 2023</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Frequency</span>
+<span class="font-semibold text-primary">Monthly</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Total Orders</span>
+<span class="font-bold text-lg text-teal-800 leading-none">28</span>
+</div>
+</div>
+</div>
+<!-- Patient Card 4 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl transition-all hover:translate-y-[-4px] cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-primary-fixed-dim text-on-primary-fixed-variant rounded-full flex items-center justify-center font-bold text-lg">CT</div>
+<span class="px-2 py-1 bg-primary-container text-on-primary-container text-[10px] font-bold rounded uppercase">Chronic Care</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface leading-tight">Celine Tabi</h3>
+<p class="text-xs text-on-surface-variant font-medium">+237 655 882 101</p>
+<div class="mt-6 space-y-3 pt-4 border-t border-surface-container-low">
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Last Order</span>
+<span class="font-semibold text-on-surface">Oct 20, 2023</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Frequency</span>
+<span class="font-semibold text-primary">Weekly</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Total Orders</span>
+<span class="font-bold text-lg text-teal-800 leading-none">89</span>
+</div>
+</div>
+</div>
+<!-- Patient Card 5 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl transition-all hover:translate-y-[-4px] cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full flex items-center justify-center font-bold text-lg">OE</div>
+<span class="px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold rounded uppercase">Critical</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface leading-tight">Oumarou Ewane</h3>
+<p class="text-xs text-on-surface-variant font-medium">+237 670 441 552</p>
+<div class="mt-6 space-y-3 pt-4 border-t border-surface-container-low">
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Last Order</span>
+<span class="font-semibold text-on-surface">Oct 1, 2023</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Frequency</span>
+<span class="font-semibold text-primary">Bi-Weekly</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-on-surface-variant">Total Orders</span>
+<span class="font-bold text-lg text-teal-800 leading-none">15</span>
+</div>
+</div>
+</div>
+<!-- Add New Placeholder -->
+<div class="border-2 border-dashed border-outline-variant p-5 rounded-xl flex flex-col items-center justify-center gap-2 hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-outline group-hover:text-on-primary">person_add</span>
+</div>
+<span class="text-sm font-bold text-on-surface-variant">Register New Patient</span>
+</div>
+</div>
+</div>
+<!-- Right Side: Patient Detail Side Panel -->
+<div class="w-full lg:w-[400px] bg-surface-container-lowest rounded-2xl shadow-xl lg:sticky lg:top-24 h-fit overflow-hidden border border-outline-variant/10">
+<div class="relative h-32 overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary to-teal-900 opacity-90"></div>
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+<div class="absolute -bottom-10 left-6">
+<div class="w-20 h-20 rounded-2xl bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-black text-3xl shadow-lg ring-4 ring-white">AB</div>
+</div>
+</div>
+<div class="pt-12 px-6 pb-6">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="text-2xl font-extrabold text-on-surface">Amina Bello</h2>
+<p class="text-on-surface-variant font-medium text-sm">Patient ID: #PC-2023-9941</p>
+</div>
+<button class="p-2 bg-surface-container-low rounded-lg text-primary hover:bg-primary/10">
+<span class="material-symbols-outlined">edit</span>
+</button>
+</div>
+<div class="mt-8 flex gap-4">
+<div class="flex-1 bg-surface-container-low p-3 rounded-xl text-center">
+<p class="text-[10px] uppercase font-bold text-on-surface-variant mb-1">Status</p>
+<p class="text-sm font-bold text-primary">Active</p>
+</div>
+<div class="flex-1 bg-surface-container-low p-3 rounded-xl text-center">
+<p class="text-[10px] uppercase font-bold text-on-surface-variant mb-1">Adherence</p>
+<p class="text-sm font-bold text-teal-700">94%</p>
+</div>
+</div>
+<div class="mt-8 space-y-6">
+<div>
+<h4 class="text-xs font-black uppercase text-on-surface-variant tracking-widest mb-4">Contact Information</h4>
+<div class="space-y-3">
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-teal-600 text-lg">call</span>
+<span class="text-on-surface font-medium">+237 699 045 112</span>
+</div>
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-teal-600 text-lg">mail</span>
+<span class="text-on-surface font-medium">amina.bello@email.cm</span>
+</div>
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-teal-600 text-lg">location_on</span>
+<span class="text-on-surface font-medium">Bastos, Yaoundé</span>
+</div>
+</div>
+</div>
+<div>
+<h4 class="text-xs font-black uppercase text-on-surface-variant tracking-widest mb-4">Recent History</h4>
+<div class="space-y-4">
+<div class="flex gap-4 items-start">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-sm text-on-primary-container">medical_information</span>
+</div>
+<div class="flex-1 border-b border-surface-container-low pb-3">
+<div class="flex justify-between items-center">
+<p class="text-sm font-bold text-on-surface">Amoxicillin 500mg</p>
+<span class="text-[10px] text-on-surface-variant">Today</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">Prescription #7721 - Completed</p>
+</div>
+</div>
+<div class="flex gap-4 items-start">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">medication</span>
+</div>
+<div class="flex-1 pb-3">
+<div class="flex justify-between items-center">
+<p class="text-sm font-bold text-on-surface">Paracetamol</p>
+<span class="text-[10px] text-on-surface-variant">Oct 14</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-1">OTC Purchase - 2 Units</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 py-4 bg-primary-container text-on-primary-container rounded-xl font-bold flex items-center justify-center gap-2 hover:brightness-110 transition-all">
+                        Full Medical Profile
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Bottom Navigation -->
+<nav class="md:hidden fixed bottom-0 w-full bg-white dark:bg-teal-950 flex justify-around items-center h-16 border-t border-teal-50/10 z-50">
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-medium">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-[10px] font-medium">Orders</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-teal-800 font-bold">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-[10px]">Customers</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-[10px] font-medium">Stock</span>
+</button>
+</nav>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-20 right-6 md:bottom-8 md:right-8 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center hover:scale-105 transition-transform z-40 group">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+<span class="absolute right-full mr-4 bg-on-surface text-surface text-xs font-bold py-2 px-4 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Add Patient</span>
+</button>
+</body></html>
