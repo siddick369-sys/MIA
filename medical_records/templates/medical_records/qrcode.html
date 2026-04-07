@@ -1,51 +1,38 @@
 {% extends "base.html" %}
-
 {% block title %}BioPass - QR Code{% endblock %}
 
 {% block content %}
 <div class="space-y-6">
 
-    <!-- Back Link -->
-    <a href="{% url 'medical_records:dashboard' %}" class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-primary-500 transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-        </svg>
+    <a href="{% url 'medical_records:dashboard' %}" class="inline-flex items-center gap-1 text-sm text-primary font-medium">
+        <span class="material-symbols-outlined text-[1.2rem]">arrow_back</span>
         Retour au dossier
     </a>
 
-    <!-- QR Card -->
-    <div class="bg-white card-soft p-6 text-center space-y-5">
+    <div class="card-m3 p-6 text-center space-y-5">
         <div>
-            <h1 class="text-xl font-bold text-gray-900">Votre QR Code BioPass</h1>
-            <p class="text-sm text-gray-500 mt-1">{{ record.patient.get_full_name }}</p>
+            <h1 class="font-headline text-xl font-extrabold text-on-surface">Votre QR Code BioPass</h1>
+            <p class="font-body text-sm text-on-surface-variant mt-1">{{ record.patient.get_full_name }}</p>
         </div>
 
-        <!-- QR Code Image -->
         <div class="flex justify-center">
-            <div class="bg-white p-4 rounded-2xl shadow-inner border border-gray-100">
+            <div class="bg-white p-4 rounded-2xl shadow-sm border border-outline-variant/20">
                 <img src="data:image/png;base64,{{ qr_base64 }}" alt="QR Code BioPass" class="w-56 h-56">
             </div>
         </div>
 
-        <!-- Instructions -->
-        <div class="bg-primary-50 rounded-xl p-4 space-y-2">
+        <div class="bg-primary-fixed/20 rounded-xl p-4 space-y-2">
             <div class="flex items-center justify-center gap-2">
-                <svg class="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                </svg>
-                <p class="text-sm font-semibold text-primary-700">Comment utiliser</p>
+                <span class="material-symbols-outlined text-primary text-[1.2rem]">info</span>
+                <p class="font-headline text-sm font-bold text-on-primary-fixed-variant">Comment utiliser</p>
             </div>
-            <p class="text-sm text-primary-600">Montrez ce QR code à votre médecin pour lui donner accès à votre dossier médical de manière sécurisée.</p>
+            <p class="font-body text-sm text-on-primary-fixed-variant/80">Montrez ce QR code à votre médecin pour lui donner accès à votre dossier médical de manière sécurisée.</p>
         </div>
 
-        <!-- Patient Name Badge -->
-        <div class="inline-flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-full">
-            <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-            </svg>
-            <span class="text-sm font-medium text-gray-700">{{ record.patient.get_full_name }}</span>
+        <div class="inline-flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-full">
+            <span class="material-symbols-outlined text-on-surface-variant text-[1rem]">person</span>
+            <span class="font-label text-sm font-medium text-on-surface">{{ record.patient.get_full_name }}</span>
         </div>
     </div>
-
 </div>
 {% endblock %}

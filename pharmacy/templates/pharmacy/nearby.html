@@ -1,90 +1,74 @@
 {% extends "base.html" %}
-
-{% block title %}Pharmacies a proximite - HealthFlow{% endblock %}
+{% block title %}Pharmacies à proximité - HealthFlow{% endblock %}
 
 {% block content %}
-<div class="space-y-4">
+<div class="space-y-5">
 
-    <!-- Back link -->
-    <a href="{% url 'pharmacy:search' %}" class="inline-flex items-center gap-1 text-sm text-primary-600 hover:text-primary-700">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-        </svg>
+    <!-- Back -->
+    <a href="{% url 'pharmacy:search' %}" class="inline-flex items-center gap-1 text-sm text-primary font-medium">
+        <span class="material-symbols-outlined text-[1.2rem]">arrow_back</span>
         Retour
     </a>
 
     <div>
-        <h1 class="text-xl font-bold text-gray-900 mb-1">Pharmacies a proximite</h1>
-        <p class="text-sm text-gray-500 mb-4">Entrez une adresse pour trouver les pharmacies proches</p>
+        <h2 class="font-headline text-xl font-extrabold text-on-surface mb-1">Pharmacies à proximité</h2>
+        <p class="font-body text-sm text-on-surface-variant">Entrez une adresse pour trouver les pharmacies proches</p>
     </div>
 
-    <!-- Address Search Form -->
+    <!-- Address Search -->
     <form method="get" action="{% url 'pharmacy:nearby' %}" class="space-y-3">
         <div class="relative">
-            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                </svg>
+            <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+                <span class="material-symbols-outlined text-outline">location_on</span>
             </div>
-            <input
-                type="text"
-                name="address"
-                value="{{ address }}"
-                placeholder="Ex: Plateau, Abidjan"
-                class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary-300 focus:border-primary-300 outline-none transition text-sm bg-white"
-            >
+            <input type="text" name="address" value="{{ address }}" placeholder="Ex: Plateau, Abidjan"
+                class="w-full h-14 pl-12 pr-4 bg-surface-container-highest rounded-xl border-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all font-body text-sm text-on-surface placeholder:text-outline/60 shadow-sm">
         </div>
-        <button type="submit" class="w-full py-3 bg-primary-500 hover:bg-primary-600 text-white rounded-xl text-sm font-medium transition">
+        <button type="submit" class="w-full h-12 bg-primary text-on-primary rounded-xl font-headline text-sm font-bold active:scale-[0.98] transition-transform shadow-sm">
             Rechercher
         </button>
     </form>
 
     {% if error %}
-    <div class="bg-red-50 border border-red-200 rounded-xl p-4">
-        <p class="text-sm text-red-700">{{ error }}</p>
+    <div class="flex items-center gap-3 p-4 bg-error-container rounded-xl">
+        <span class="material-symbols-outlined text-on-error-container">error</span>
+        <p class="font-body text-sm text-on-error-container">{{ error }}</p>
     </div>
     {% endif %}
 
-    <!-- Results -->
     {% if searched and not error %}
         {% if pharmacies_with_distance %}
         <div class="space-y-3">
-            <h2 class="text-base font-semibold text-gray-900">Resultats</h2>
+            <h3 class="font-headline text-sm font-bold uppercase tracking-wider text-on-surface-variant">Résultats</h3>
             {% for pharmacy, distance in pharmacies_with_distance %}
-            <a href="{% url 'pharmacy:pharmacy_detail' pharmacy.pk %}" class="block bg-white card-soft p-4">
-                <div class="flex items-start justify-between">
+            <a href="{% url 'pharmacy:pharmacy_detail' pharmacy.pk %}" class="group flex items-center justify-between p-4 bg-surface-container-low rounded-xl hover:bg-surface-container transition-colors">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center shadow-sm">
+                        <span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">local_pharmacy</span>
+                    </div>
                     <div>
-                        <h3 class="font-semibold text-gray-900 text-sm">{{ pharmacy.name }}</h3>
-                        <p class="text-xs text-gray-500 mt-1">{{ pharmacy.address }}</p>
+                        <p class="font-headline font-bold text-sm text-on-surface">{{ pharmacy.name }}</p>
+                        <p class="font-label text-[0.6875rem] text-on-surface-variant">{{ pharmacy.address|truncatewords:5 }}</p>
                         {% if pharmacy.phone %}
-                        <p class="text-xs text-primary-600 mt-1">{{ pharmacy.phone }}</p>
+                        <p class="font-label text-[0.6875rem] text-primary mt-0.5">{{ pharmacy.phone }}</p>
                         {% endif %}
                     </div>
-                    <div class="text-right flex-shrink-0 ml-3">
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-700">
-                            {{ distance }} km
-                        </span>
-                        {% if pharmacy.is_on_duty %}
-                        <span class="block mt-1 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                            De garde
-                        </span>
-                        {% endif %}
-                    </div>
+                </div>
+                <div class="text-right flex-shrink-0 ml-3 space-y-1">
+                    <span class="px-2 py-0.5 bg-surface-container-high text-on-surface-variant rounded-full text-[0.6875rem] font-bold">{{ distance }} km</span>
+                    {% if pharmacy.is_on_duty %}
+                    <span class="block px-2 py-0.5 bg-primary-container/20 text-primary rounded-full text-[0.6rem] font-bold">De garde</span>
+                    {% endif %}
                 </div>
             </a>
             {% endfor %}
         </div>
         {% else %}
-        <div class="bg-white card-soft p-6 text-center">
-            <svg class="w-10 h-10 text-gray-300 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-            <p class="text-sm text-gray-500">Aucune pharmacie trouvee a proximite</p>
+        <div class="p-8 bg-surface-container-low rounded-xl text-center">
+            <span class="material-symbols-outlined text-outline/30 text-[2.5rem] mb-2">location_off</span>
+            <p class="font-body text-sm text-on-surface-variant">Aucune pharmacie trouvée à proximité</p>
         </div>
         {% endif %}
     {% endif %}
-
 </div>
 {% endblock %}

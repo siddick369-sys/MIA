@@ -1,68 +1,56 @@
 {% extends "base.html" %}
-
 {% block title %}DocRendezVous - Prenez rendez-vous{% endblock %}
 
 {% block content %}
-<div class="space-y-6">
+<div class="space-y-5">
 
     <!-- Header -->
     <div class="text-center space-y-2">
-        <div class="inline-flex items-center justify-center w-14 h-14 bg-primary-100 rounded-2xl mb-2">
-            <svg class="w-7 h-7 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-            </svg>
+        <div class="inline-flex items-center justify-center w-14 h-14 bg-primary-container rounded-2xl mb-1">
+            <span class="material-symbols-outlined text-on-primary-container text-[1.8rem]" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
         </div>
-        <h1 class="text-2xl font-bold text-gray-900">DocRendezVous</h1>
-        <p class="text-sm text-gray-500">Prenez rendez-vous en 3 clics</p>
+        <h2 class="font-headline text-2xl font-extrabold text-on-surface">DocRendezVous</h2>
+        <p class="font-body text-sm text-on-surface-variant">Prenez rendez-vous en 3 clics</p>
     </div>
 
     <!-- Step Indicator -->
     <div class="flex items-center justify-center gap-3">
         <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-full bg-primary-500 text-white flex items-center justify-center text-sm font-bold">1</div>
-            <span class="text-xs font-medium text-primary-600">Clinique</span>
+            <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-sm font-bold">1</div>
+            <span class="font-label text-xs font-bold text-primary">Clinique</span>
         </div>
-        <div class="w-8 h-px bg-gray-300"></div>
+        <div class="w-8 h-px bg-outline-variant"></div>
         <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-400 flex items-center justify-center text-sm font-bold">2</div>
-            <span class="text-xs text-gray-400">Médecin</span>
+            <div class="w-8 h-8 rounded-full bg-surface-container-high text-outline flex items-center justify-center text-sm font-bold">2</div>
+            <span class="font-label text-xs text-outline">Médecin</span>
         </div>
-        <div class="w-8 h-px bg-gray-300"></div>
+        <div class="w-8 h-px bg-outline-variant"></div>
         <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-400 flex items-center justify-center text-sm font-bold">3</div>
-            <span class="text-xs text-gray-400">Confirmer</span>
+            <div class="w-8 h-8 rounded-full bg-surface-container-high text-outline flex items-center justify-center text-sm font-bold">3</div>
+            <span class="font-label text-xs text-outline">Confirmer</span>
         </div>
     </div>
 
     <!-- Search -->
-    <div>
-        <input
-            type="text"
-            name="q"
-            value="{{ query }}"
-            placeholder="Rechercher une clinique..."
-            class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary-300 focus:border-primary-300 outline-none transition text-sm"
-            hx-get="{% url 'booking:clinics' %}"
-            hx-trigger="keyup changed delay:300ms"
-            hx-target="#clinic-list"
-            hx-swap="innerHTML"
-        >
+    <div class="relative">
+        <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+            <span class="material-symbols-outlined text-outline">search</span>
+        </div>
+        <input type="text" name="q" value="{{ query }}" placeholder="Rechercher une clinique..."
+            class="w-full h-14 pl-12 pr-4 bg-surface-container-highest rounded-xl border-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all font-body text-sm text-on-surface placeholder:text-outline/60 shadow-sm"
+            hx-get="{% url 'booking:clinics' %}" hx-trigger="keyup changed delay:300ms" hx-target="#clinic-list" hx-swap="innerHTML">
     </div>
 
-    <!-- My Appointments Link -->
+    <!-- My Appointments -->
     {% if user.is_authenticated %}
-    <a href="{% url 'booking:my_appointments' %}" class="block bg-white card-soft p-4 flex items-center justify-between hover:shadow-md transition">
+    <a href="{% url 'booking:my_appointments' %}" class="group flex items-center justify-between p-4 bg-primary-container/10 border border-primary/15 rounded-xl active:scale-[0.98] transition-transform">
         <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-accent-100 rounded-xl flex items-center justify-center">
-                <svg class="w-5 h-5 text-accent-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                </svg>
+            <div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">event_note</span>
             </div>
-            <span class="text-sm font-semibold text-gray-700">Mes rendez-vous</span>
+            <span class="font-headline text-sm font-bold text-primary">Mes rendez-vous</span>
         </div>
-        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-        </svg>
+        <span class="material-symbols-outlined text-primary">arrow_forward_ios</span>
     </a>
     {% endif %}
 
@@ -70,6 +58,5 @@
     <div id="clinic-list" class="space-y-3">
         {% include "booking/_clinic_cards.html" %}
     </div>
-
 </div>
 {% endblock %}

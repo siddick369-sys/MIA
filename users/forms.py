@@ -4,9 +4,9 @@ from django.contrib.auth.forms import UserCreationForm
 from .models import User
 
 INPUT_CSS = (
-    "w-full px-4 py-3 rounded-xl border border-gray-200 "
-    "focus:ring-2 focus:ring-primary-300 focus:border-primary-300 "
-    "outline-none transition text-sm"
+    "w-full h-14 px-4 bg-surface-container-highest rounded-xl border-none "
+    "focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest "
+    "transition-all font-body text-sm text-on-surface placeholder:text-outline/60"
 )
 
 

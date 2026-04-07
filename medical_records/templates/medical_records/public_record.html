@@ -1,116 +1,111 @@
 {% extends "base.html" %}
-
 {% block title %}Dossier Médical - BioPass{% endblock %}
 
 {% block content %}
-<div class="space-y-6">
+<div class="space-y-5">
 
     <!-- Header -->
-    <div class="bg-primary-500 rounded-xl p-5 text-white text-center">
-        <div class="flex items-center justify-center gap-2 mb-2">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-            </svg>
-            <h1 class="text-xl font-bold">Dossier Médical - BioPass</h1>
+    <div class="relative overflow-hidden bg-primary-container rounded-2xl p-5 text-center text-on-primary-container shadow-lg">
+        <div class="absolute -right-6 -top-6 w-32 h-32 bg-primary/20 rounded-full blur-3xl"></div>
+        <div class="relative z-10">
+            <div class="flex items-center justify-center gap-2 mb-2">
+                <span class="material-symbols-outlined text-[1.5rem]" style="font-variation-settings: 'FILL' 1;">qr_code_2</span>
+                <h1 class="font-headline text-xl font-extrabold">Dossier Médical</h1>
+            </div>
+            <p class="font-body text-sm opacity-80">{{ record.patient.get_full_name }}</p>
         </div>
-        <p class="text-primary-100 text-sm">{{ record.patient.get_full_name }}</p>
     </div>
 
     <!-- Patient Info -->
-    <div class="bg-white card-soft p-5 space-y-4">
-        <h2 class="text-lg font-semibold text-gray-900">Informations du Patient</h2>
+    <div class="card-m3 p-5 space-y-4">
+        <h3 class="font-headline text-sm font-bold uppercase tracking-wider text-on-surface-variant">Informations du Patient</h3>
 
         <div class="grid grid-cols-2 gap-4">
             <div>
-                <p class="text-xs text-gray-400 uppercase tracking-wide">Groupe sanguin</p>
-                <p class="text-sm font-semibold text-gray-900 mt-1">{{ record.blood_type|default:"-" }}</p>
+                <p class="font-label text-[0.625rem] text-outline uppercase tracking-widest">Groupe sanguin</p>
+                <p class="font-headline text-sm font-bold text-on-surface mt-1">{{ record.blood_type|default:"-" }}</p>
             </div>
             <div>
-                <p class="text-xs text-gray-400 uppercase tracking-wide">Contact d'urgence</p>
-                <p class="text-sm font-semibold text-gray-900 mt-1">{{ record.emergency_contact|default:"-" }}</p>
+                <p class="font-label text-[0.625rem] text-outline uppercase tracking-widest">Contact d'urgence</p>
+                <p class="font-headline text-sm font-bold text-on-surface mt-1">{{ record.emergency_contact|default:"-" }}</p>
                 {% if record.emergency_phone %}
-                <p class="text-xs text-gray-500">{{ record.emergency_phone }}</p>
+                <p class="font-label text-[0.6875rem] text-on-surface-variant">{{ record.emergency_phone }}</p>
                 {% endif %}
             </div>
         </div>
 
         {% if record.allergies %}
         <div>
-            <p class="text-xs text-gray-400 uppercase tracking-wide">Allergies</p>
-            <div class="mt-1 bg-red-50 text-red-700 text-sm px-3 py-2 rounded-lg">{{ record.allergies }}</div>
+            <p class="font-label text-[0.625rem] text-outline uppercase tracking-widest mb-1">Allergies</p>
+            <div class="bg-error-container/50 text-on-error-container font-body text-sm px-3 py-2 rounded-xl">{{ record.allergies }}</div>
         </div>
         {% endif %}
 
         {% if record.chronic_conditions %}
         <div>
-            <p class="text-xs text-gray-400 uppercase tracking-wide">Maladies chroniques</p>
-            <div class="mt-1 bg-amber-50 text-amber-700 text-sm px-3 py-2 rounded-lg">{{ record.chronic_conditions }}</div>
+            <p class="font-label text-[0.625rem] text-outline uppercase tracking-widest mb-1">Maladies chroniques</p>
+            <div class="bg-tertiary-fixed/50 text-on-tertiary-fixed-variant font-body text-sm px-3 py-2 rounded-xl">{{ record.chronic_conditions }}</div>
         </div>
         {% endif %}
     </div>
 
     <!-- Lab Results -->
-    <div class="bg-white card-soft p-5 space-y-3">
-        <h2 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
-            <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-            </svg>
+    <div class="card-m3 p-5 space-y-3">
+        <h3 class="font-headline text-sm font-bold uppercase tracking-wider text-on-surface-variant flex items-center gap-2">
+            <span class="material-symbols-outlined text-[1.1rem]">biotech</span>
             Analyses de Laboratoire
-        </h2>
+        </h3>
 
         {% if lab_results %}
         <div class="space-y-3">
             {% for lab in lab_results %}
-            <div class="border border-gray-100 rounded-xl p-4">
+            <div class="border border-outline-variant/20 rounded-xl p-4">
                 <div class="flex items-center justify-between mb-2">
-                    <h3 class="text-sm font-semibold text-gray-900">{{ lab.title }}</h3>
-                    <span class="text-xs text-gray-400">{{ lab.date_performed|date:"d/m/Y" }}</span>
+                    <h4 class="font-headline font-bold text-sm text-on-surface">{{ lab.title }}</h4>
+                    <span class="font-label text-[0.6875rem] text-outline">{{ lab.date_performed|date:"d/m/Y" }}</span>
                 </div>
-                <p class="text-sm text-gray-600">{{ lab.result_text }}</p>
+                <p class="font-body text-sm text-on-surface-variant">{{ lab.result_text }}</p>
                 {% if lab.lab_name %}
-                <p class="text-xs text-gray-400 mt-2">Laboratoire : {{ lab.lab_name }}</p>
+                <p class="font-label text-[0.6875rem] text-outline mt-2">Laboratoire : {{ lab.lab_name }}</p>
                 {% endif %}
             </div>
             {% endfor %}
         </div>
         {% else %}
-        <p class="text-sm text-gray-400 text-center py-4">Aucune analyse enregistrée</p>
+        <p class="font-body text-sm text-on-surface-variant text-center py-4">Aucune analyse enregistrée</p>
         {% endif %}
     </div>
 
     <!-- Vaccinations -->
-    <div class="bg-white card-soft p-5 space-y-3">
-        <h2 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
-            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-            </svg>
+    <div class="card-m3 p-5 space-y-3">
+        <h3 class="font-headline text-sm font-bold uppercase tracking-wider text-on-surface-variant flex items-center gap-2">
+            <span class="material-symbols-outlined text-[1.1rem]">vaccines</span>
             Vaccinations
-        </h2>
+        </h3>
 
         {% if vaccinations %}
         <div class="space-y-2">
             {% for vaccine in vaccinations %}
-            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+            <div class="flex items-center justify-between p-3 bg-surface-container-low rounded-xl">
                 <div>
-                    <p class="text-sm font-medium text-gray-900">{{ vaccine.vaccine_name }}</p>
-                    <p class="text-xs text-gray-500">Dose {{ vaccine.dose_number }} &middot; {{ vaccine.date_administered|date:"d/m/Y" }}{% if vaccine.administered_by %} &middot; {{ vaccine.administered_by }}{% endif %}</p>
+                    <p class="font-headline font-bold text-sm text-on-surface">{{ vaccine.vaccine_name }}</p>
+                    <p class="font-label text-[0.6875rem] text-on-surface-variant">Dose {{ vaccine.dose_number }} &middot; {{ vaccine.date_administered|date:"d/m/Y" }}{% if vaccine.administered_by %} &middot; {{ vaccine.administered_by }}{% endif %}</p>
                 </div>
                 {% if vaccine.next_dose_date %}
-                <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-lg">{{ vaccine.next_dose_date|date:"d/m/Y" }}</span>
+                <span class="px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full text-[0.625rem] font-bold">{{ vaccine.next_dose_date|date:"d/m" }}</span>
                 {% endif %}
             </div>
             {% endfor %}
         </div>
         {% else %}
-        <p class="text-sm text-gray-400 text-center py-4">Aucune vaccination enregistrée</p>
+        <p class="font-body text-sm text-on-surface-variant text-center py-4">Aucune vaccination enregistrée</p>
         {% endif %}
     </div>
 
     <!-- Footer -->
     <div class="text-center py-4">
-        <p class="text-xs text-gray-400">Généré par BioPass - HealthFlow</p>
-        <p class="text-xs text-gray-300 mt-1">Dernière mise à jour : {{ record.updated_at|date:"d/m/Y H:i" }}</p>
+        <p class="font-label text-[0.6875rem] text-outline">Généré par BioPass - HealthFlow</p>
+        <p class="font-label text-[0.625rem] text-outline/60 mt-1">Dernière mise à jour : {{ record.updated_at|date:"d/m/Y H:i" }}</p>
     </div>
-
 </div>
 {% endblock %}

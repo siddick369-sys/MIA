@@ -1,9 +1,13 @@
 from django import forms
 from .models import Pharmacy, Medication, Stock
 
-INPUT_CSS = "w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary-300 focus:border-primary-300 outline-none transition text-sm"
+INPUT_CSS = (
+    "w-full h-14 px-4 bg-surface-container-highest rounded-xl border-none "
+    "focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest "
+    "transition-all font-body text-sm text-on-surface placeholder:text-outline/60"
+)
 SELECT_CSS = INPUT_CSS
-CHECKBOX_CSS = "w-5 h-5 rounded-lg border-gray-300 text-primary-500 focus:ring-primary-300"
+CHECKBOX_CSS = "w-5 h-5 rounded-lg border-outline text-primary focus:ring-primary"
 
 
 class PharmacyForm(forms.ModelForm):

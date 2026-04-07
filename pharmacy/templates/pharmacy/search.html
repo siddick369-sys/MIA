@@ -1,95 +1,108 @@
 {% extends "base.html" %}
-
-{% block title %}Recherche de medicaments - HealthFlow{% endblock %}
+{% block title %}Pharmacie Live - HealthFlow{% endblock %}
 
 {% block content %}
 <div class="space-y-6">
+    <!-- Hero Search -->
+    <section>
+        <h2 class="font-headline text-[1.75rem] font-extrabold leading-tight tracking-tight text-on-surface mb-2">
+            Pharmacie <span class="text-primary">Live</span>
+        </h2>
+        <p class="font-body text-sm text-on-surface-variant mb-5">Recherchez un médicament par nom ou DCI</p>
 
-    <!-- Search Section -->
-    <div>
-        <h1 class="text-xl font-bold text-gray-900 mb-1">Pharmacie</h1>
-        <p class="text-sm text-gray-500 mb-4">Recherchez un medicament par nom ou DCI</p>
-
-        <div class="relative">
-            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                </svg>
+        <div class="relative group">
+            <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+                <span class="material-symbols-outlined text-outline">search</span>
             </div>
             <input
                 type="text"
                 name="q"
-                placeholder="Paracetamol, Amoxicilline..."
-                class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary-300 focus:border-primary-300 outline-none transition text-sm bg-white"
+                placeholder="Paracétamol, Amoxicilline..."
+                class="w-full h-14 pl-12 pr-12 bg-surface-container-highest rounded-xl border-none focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all font-body text-sm text-on-surface placeholder:text-outline/60 shadow-sm"
                 hx-get="{% url 'pharmacy:search_results' %}"
                 hx-trigger="keyup changed delay:300ms"
                 hx-target="#results"
                 hx-indicator="#spinner"
                 autocomplete="off"
             >
-            <div id="spinner" class="htmx-indicator absolute inset-y-0 right-0 pr-3 flex items-center">
-                <svg class="animate-spin h-5 w-5 text-primary-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <div id="spinner" class="htmx-indicator absolute inset-y-0 right-4 flex items-center">
+                <svg class="animate-spin h-5 w-5 text-primary" fill="none" viewBox="0 0 24 24">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
                 </svg>
             </div>
         </div>
-    </div>
+    </section>
 
     <!-- HTMX Results -->
     <div id="results"></div>
 
     <!-- Pharmacies de garde -->
-    <div>
-        <h2 class="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
-            <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-            Pharmacies de garde
-        </h2>
+    <section>
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="font-headline text-sm font-bold uppercase tracking-wider text-on-surface-variant">Pharmacies de garde</h3>
+            <div class="flex items-center gap-1">
+                <span class="w-2 h-2 bg-primary-container rounded-full animate-pulse"></span>
+                <span class="font-label text-[0.625rem] text-primary uppercase font-bold tracking-widest">En direct</span>
+            </div>
+        </div>
 
         {% if on_duty_pharmacies %}
         <div class="space-y-3">
             {% for pharmacy in on_duty_pharmacies %}
-            <a href="{% url 'pharmacy:pharmacy_detail' pharmacy.pk %}" class="block bg-white card-soft p-4">
-                <div class="flex items-start justify-between">
+            <a href="{% url 'pharmacy:pharmacy_detail' pharmacy.pk %}" class="group flex items-center justify-between p-4 bg-surface-container-low rounded-xl hover:bg-surface-container transition-colors">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center shadow-sm">
+                        <span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">local_pharmacy</span>
+                    </div>
                     <div>
-                        <h3 class="font-semibold text-gray-900 text-sm">{{ pharmacy.name }}</h3>
-                        <p class="text-xs text-gray-500 mt-1">{{ pharmacy.address }}</p>
+                        <p class="font-headline font-bold text-sm text-on-surface">{{ pharmacy.name }}</p>
+                        <p class="font-label text-[0.6875rem] text-on-surface-variant">{{ pharmacy.address|truncatewords:6 }}</p>
                         {% if pharmacy.phone %}
-                        <p class="text-xs text-primary-600 mt-1">{{ pharmacy.phone }}</p>
+                        <p class="font-label text-[0.6875rem] text-primary mt-0.5">{{ pharmacy.phone }}</p>
                         {% endif %}
                     </div>
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                        De garde
-                    </span>
                 </div>
+                <span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">arrow_forward_ios</span>
             </a>
             {% endfor %}
         </div>
         {% else %}
-        <div class="bg-white card-soft p-4 text-center">
-            <p class="text-sm text-gray-500">Aucune pharmacie de garde actuellement</p>
+        <div class="p-6 bg-surface-container-low rounded-xl text-center">
+            <span class="material-symbols-outlined text-outline/40 text-[2.5rem] mb-2">night_shelter</span>
+            <p class="font-body text-sm text-on-surface-variant">Aucune pharmacie de garde actuellement</p>
         </div>
         {% endif %}
-    </div>
+    </section>
 
-    <!-- Link to nearby -->
-    <a href="{% url 'pharmacy:nearby' %}" class="block bg-white card-soft p-4">
-        <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                <svg class="w-5 h-5 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                </svg>
+    <!-- Nearby link -->
+    <a href="{% url 'pharmacy:nearby' %}" class="group flex items-center justify-between p-4 bg-surface-container-low rounded-xl hover:bg-surface-container transition-colors">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-secondary-container rounded-lg flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">location_on</span>
             </div>
             <div>
-                <h3 class="font-semibold text-gray-900 text-sm">Pharmacies a proximite</h3>
-                <p class="text-xs text-gray-500">Trouvez les pharmacies les plus proches de vous</p>
+                <p class="font-headline font-bold text-sm text-on-surface">Pharmacies à proximité</p>
+                <p class="font-label text-[0.6875rem] text-on-surface-variant">Trouvez les plus proches de vous</p>
             </div>
-            <svg class="w-5 h-5 text-gray-400 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-            </svg>
         </div>
+        <span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">arrow_forward_ios</span>
     </a>
 
+    {% if user.is_authenticated %}
+    <!-- Mon Stock link -->
+    <a href="{% url 'pharmacy:my_pharmacy' %}" class="group flex items-center justify-between p-4 bg-primary-container/10 border border-primary/15 rounded-xl hover:bg-primary-container/20 transition-colors">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center shadow-sm">
+                <span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+            </div>
+            <div>
+                <p class="font-headline font-bold text-sm text-primary">Gérer mon stock</p>
+                <p class="font-label text-[0.6875rem] text-on-surface-variant">Tableau de bord pharmacien</p>
+            </div>
+        </div>
+        <span class="material-symbols-outlined text-primary">arrow_forward_ios</span>
+    </a>
+    {% endif %}
 </div>
 {% endblock %}

@@ -1,44 +1,37 @@
 {% extends "base.html" %}
-
 {% block title %}BioPass - Mon Dossier Médical{% endblock %}
 
 {% block content %}
-<div class="space-y-6">
+<div class="space-y-5">
 
     <!-- Header -->
     <div class="flex items-center justify-between">
         <div>
-            <h1 class="text-2xl font-bold text-gray-900">Mon BioPass</h1>
-            <p class="text-sm text-gray-500 mt-1">Carnet de santé numérique</p>
+            <h2 class="font-headline text-[1.75rem] font-extrabold text-on-surface">Mon <span class="text-primary">BioPass</span></h2>
+            <p class="font-body text-sm text-on-surface-variant">Carnet de santé numérique</p>
         </div>
-        <div class="w-10 h-10 bg-primary-100 rounded-xl flex items-center justify-center">
-            <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-            </svg>
+        <div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">qr_code_2</span>
         </div>
     </div>
 
     <!-- Patient Info Card -->
-    <div class="bg-white card-soft p-5 space-y-4">
-        <h2 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
-            <svg class="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-            </svg>
+    <div class="card-m3 p-5 space-y-4">
+        <h3 class="font-headline text-sm font-bold uppercase tracking-wider text-on-surface-variant flex items-center gap-2">
+            <span class="material-symbols-outlined text-[1.1rem]">person</span>
             Informations Médicales
-        </h2>
+        </h3>
 
         <form method="post" class="space-y-4">
             {% csrf_token %}
             {% for field in form %}
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">{{ field.label }}</label>
+                <label class="block font-label text-sm font-medium text-on-surface mb-1.5">{{ field.label }}</label>
                 {{ field }}
-                {% if field.errors %}
-                <p class="text-xs text-red-500 mt-1">{{ field.errors.0 }}</p>
-                {% endif %}
+                {% if field.errors %}<p class="font-label text-xs text-error mt-1">{{ field.errors.0 }}</p>{% endif %}
             </div>
             {% endfor %}
-            <button type="submit" class="w-full bg-primary-500 text-white py-3 rounded-xl font-semibold hover:bg-primary-600 transition">
+            <button type="submit" class="w-full h-12 bg-primary text-on-primary rounded-xl font-headline text-sm font-bold active:scale-[0.98] transition-transform shadow-sm">
                 Sauvegarder
             </button>
         </form>
@@ -46,90 +39,95 @@
 
     <!-- QR Code Button -->
     <a href="{% url 'medical_records:generate_qr' %}" class="block">
-        <div class="bg-accent-500 hover:bg-accent-600 transition rounded-xl p-5 text-center text-white shadow-md">
-            <svg class="w-10 h-10 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
-            </svg>
-            <span class="text-lg font-bold">Générer QR Code</span>
-            <p class="text-sm text-accent-100 mt-1">Partagez votre dossier avec un médecin</p>
+        <div class="relative overflow-hidden bg-primary-container rounded-2xl p-6 text-on-primary-container shadow-xl active:scale-[0.98] transition-transform">
+            <div class="absolute -right-6 -top-6 w-32 h-32 bg-primary/20 rounded-full blur-3xl"></div>
+            <div class="relative z-10 flex items-center gap-4">
+                <span class="material-symbols-outlined text-[2.5rem]" style="font-variation-settings: 'FILL' 1;">qr_code_2</span>
+                <div>
+                    <p class="font-headline text-lg font-bold">Générer QR Code</p>
+                    <p class="font-body text-xs opacity-80">Partagez votre dossier avec un médecin</p>
+                </div>
+            </div>
         </div>
     </a>
 
-    <!-- Lab Results Section -->
-    <div class="bg-white card-soft p-5 space-y-3">
+    <!-- Lab Results -->
+    <div class="card-m3 p-5 space-y-3">
         <div class="flex items-center justify-between">
-            <h2 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
-                <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                </svg>
+            <h3 class="font-headline text-sm font-bold uppercase tracking-wider text-on-surface-variant flex items-center gap-2">
+                <span class="material-symbols-outlined text-[1.1rem]">biotech</span>
                 Analyses
-            </h2>
-            <a href="{% url 'medical_records:add_lab' %}" class="text-sm text-primary-500 font-medium hover:text-primary-600">+ Ajouter</a>
+            </h3>
+            <a href="{% url 'medical_records:add_lab' %}" class="flex items-center gap-1 text-primary text-xs font-bold active:scale-95 transition-transform">
+                <span class="material-symbols-outlined text-[1rem]">add</span>
+                Ajouter
+            </a>
         </div>
 
         {% if lab_results %}
         <div class="space-y-2">
             {% for lab in lab_results %}
-            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+            <div class="flex items-center justify-between p-3 bg-surface-container-low rounded-xl">
                 <div>
-                    <p class="text-sm font-medium text-gray-900">{{ lab.title }}</p>
-                    <p class="text-xs text-gray-500">{{ lab.lab_name }}{% if lab.lab_name %} &middot; {% endif %}{{ lab.date_performed|date:"d/m/Y" }}</p>
+                    <p class="font-headline font-bold text-sm text-on-surface">{{ lab.title }}</p>
+                    <p class="font-label text-[0.6875rem] text-on-surface-variant">{{ lab.lab_name }}{% if lab.lab_name %} &middot; {% endif %}{{ lab.date_performed|date:"d/m/Y" }}</p>
                 </div>
-                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                </svg>
+                <span class="material-symbols-outlined text-outline-variant text-[1.2rem]">arrow_forward_ios</span>
             </div>
             {% endfor %}
         </div>
         {% else %}
-        <p class="text-sm text-gray-400 text-center py-4">Aucune analyse enregistrée</p>
+        <div class="text-center py-6">
+            <span class="material-symbols-outlined text-outline/30 text-[2rem] mb-1">science</span>
+            <p class="font-body text-sm text-on-surface-variant">Aucune analyse enregistrée</p>
+        </div>
         {% endif %}
     </div>
 
-    <!-- Vaccinations Section -->
-    <div class="bg-white card-soft p-5 space-y-3">
+    <!-- Vaccinations -->
+    <div class="card-m3 p-5 space-y-3">
         <div class="flex items-center justify-between">
-            <h2 class="text-lg font-semibold text-gray-900 flex items-center gap-2">
-                <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                </svg>
+            <h3 class="font-headline text-sm font-bold uppercase tracking-wider text-on-surface-variant flex items-center gap-2">
+                <span class="material-symbols-outlined text-[1.1rem]">vaccines</span>
                 Vaccinations
-            </h2>
-            <a href="{% url 'medical_records:add_vaccine' %}" class="text-sm text-primary-500 font-medium hover:text-primary-600">+ Ajouter</a>
+            </h3>
+            <a href="{% url 'medical_records:add_vaccine' %}" class="flex items-center gap-1 text-primary text-xs font-bold active:scale-95 transition-transform">
+                <span class="material-symbols-outlined text-[1rem]">add</span>
+                Ajouter
+            </a>
         </div>
 
         {% if vaccinations %}
         <div class="space-y-2">
             {% for vaccine in vaccinations %}
-            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-xl">
+            <div class="flex items-center justify-between p-3 bg-surface-container-low rounded-xl">
                 <div>
-                    <p class="text-sm font-medium text-gray-900">{{ vaccine.vaccine_name }}</p>
-                    <p class="text-xs text-gray-500">Dose {{ vaccine.dose_number }} &middot; {{ vaccine.date_administered|date:"d/m/Y" }}</p>
+                    <p class="font-headline font-bold text-sm text-on-surface">{{ vaccine.vaccine_name }}</p>
+                    <p class="font-label text-[0.6875rem] text-on-surface-variant">Dose {{ vaccine.dose_number }} &middot; {{ vaccine.date_administered|date:"d/m/Y" }}</p>
                 </div>
                 {% if vaccine.next_dose_date %}
-                <span class="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-lg">Rappel {{ vaccine.next_dose_date|date:"d/m/Y" }}</span>
+                <span class="px-2 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full text-[0.625rem] font-bold">Rappel {{ vaccine.next_dose_date|date:"d/m" }}</span>
                 {% endif %}
             </div>
             {% endfor %}
         </div>
         {% else %}
-        <p class="text-sm text-gray-400 text-center py-4">Aucune vaccination enregistrée</p>
+        <div class="text-center py-6">
+            <span class="material-symbols-outlined text-outline/30 text-[2rem] mb-1">vaccines</span>
+            <p class="font-body text-sm text-on-surface-variant">Aucune vaccination enregistrée</p>
+        </div>
         {% endif %}
     </div>
 
 </div>
 
-<!-- Floating Action Buttons -->
-<div class="fixed bottom-20 right-4 flex flex-col gap-3 z-40">
-    <a href="{% url 'medical_records:add_lab' %}" class="w-12 h-12 bg-blue-500 hover:bg-blue-600 text-white rounded-full shadow-lg flex items-center justify-center transition" title="Ajouter une analyse">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M12 11v6m-3-3h6"/>
-        </svg>
+<!-- FABs -->
+<div class="fixed bottom-20 right-4 flex flex-col gap-3 z-30">
+    <a href="{% url 'medical_records:add_lab' %}" class="w-12 h-12 bg-secondary-container text-on-secondary-container rounded-2xl shadow-lg flex items-center justify-center active:scale-90 transition-transform" title="Ajouter une analyse">
+        <span class="material-symbols-outlined">biotech</span>
     </a>
-    <a href="{% url 'medical_records:add_vaccine' %}" class="w-12 h-12 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg flex items-center justify-center transition" title="Ajouter une vaccination">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
-        </svg>
+    <a href="{% url 'medical_records:add_vaccine' %}" class="w-14 h-14 bg-primary-container text-on-primary-container rounded-2xl shadow-xl flex items-center justify-center active:scale-90 transition-transform" title="Ajouter une vaccination">
+        <span class="material-symbols-outlined text-[1.5rem]">vaccines</span>
     </a>
 </div>
 {% endblock %}

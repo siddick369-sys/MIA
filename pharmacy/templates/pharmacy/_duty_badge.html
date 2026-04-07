@@ -1,13 +1,13 @@
 <form method="post" action="{% url 'pharmacy:toggle_duty' %}" hx-post="{% url 'pharmacy:toggle_duty' %}" hx-target="this" hx-swap="outerHTML">
     {% csrf_token %}
     {% if pharmacy.is_on_duty %}
-    <button type="submit" class="flex items-center gap-2 px-3 py-2 bg-green-100 text-green-700 rounded-xl text-xs font-medium hover:bg-green-200 transition">
-        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+    <button type="submit" class="flex items-center gap-2 px-3 py-2 bg-primary-container/20 text-primary rounded-full text-xs font-bold active:scale-95 transition-transform">
+        <span class="w-2 h-2 bg-primary-container rounded-full animate-pulse"></span>
         De garde
     </button>
     {% else %}
-    <button type="submit" class="flex items-center gap-2 px-3 py-2 bg-gray-100 text-gray-500 rounded-xl text-xs font-medium hover:bg-gray-200 transition">
-        <span class="w-2 h-2 bg-gray-400 rounded-full"></span>
+    <button type="submit" class="flex items-center gap-2 px-3 py-2 bg-surface-container-high text-on-surface-variant rounded-full text-xs font-bold active:scale-95 transition-transform">
+        <span class="w-2 h-2 bg-outline rounded-full"></span>
         Hors garde
     </button>
     {% endif %}

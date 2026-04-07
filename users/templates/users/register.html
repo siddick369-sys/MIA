@@ -1,107 +1,77 @@
 {% extends "base.html" %}
-
-{% block title %}Inscription{% endblock %}
+{% block title %}Inscription - HealthFlow{% endblock %}
 
 {% block content %}
-<div class="min-h-[80vh] flex items-center justify-center px-4 py-10">
-    <div class="w-full max-w-lg">
-        <div class="card-soft bg-white rounded-2xl shadow-soft p-8">
-            <h1 class="text-2xl font-bold text-gray-800 text-center mb-2">Creer un compte</h1>
-            <p class="text-sm text-gray-500 text-center mb-8">Rejoignez MIA en quelques etapes</p>
-
-            {% if messages %}
-            <div class="mb-6 space-y-2">
-                {% for message in messages %}
-                <div class="px-4 py-3 rounded-xl text-sm
-                    {% if message.tags == 'error' %}bg-red-50 text-red-600
-                    {% elif message.tags == 'success' %}bg-green-50 text-green-600
-                    {% else %}bg-blue-50 text-blue-600{% endif %}">
-                    {{ message }}
-                </div>
-                {% endfor %}
-            </div>
-            {% endif %}
-
-            <form method="post" class="space-y-5">
-                {% csrf_token %}
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="id_first_name" class="block text-sm font-medium text-gray-700 mb-1">Prenom</label>
-                        {{ form.first_name }}
-                        {% if form.first_name.errors %}
-                        <p class="mt-1 text-xs text-red-500">{{ form.first_name.errors.0 }}</p>
-                        {% endif %}
-                    </div>
-                    <div>
-                        <label for="id_last_name" class="block text-sm font-medium text-gray-700 mb-1">Nom</label>
-                        {{ form.last_name }}
-                        {% if form.last_name.errors %}
-                        <p class="mt-1 text-xs text-red-500">{{ form.last_name.errors.0 }}</p>
-                        {% endif %}
-                    </div>
-                </div>
-
-                <div>
-                    <label for="id_username" class="block text-sm font-medium text-gray-700 mb-1">Nom d'utilisateur</label>
-                    {{ form.username }}
-                    {% if form.username.errors %}
-                    <p class="mt-1 text-xs text-red-500">{{ form.username.errors.0 }}</p>
-                    {% endif %}
-                </div>
-
-                <div>
-                    <label for="id_email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
-                    {{ form.email }}
-                    {% if form.email.errors %}
-                    <p class="mt-1 text-xs text-red-500">{{ form.email.errors.0 }}</p>
-                    {% endif %}
-                </div>
-
-                <div>
-                    <label for="id_phone" class="block text-sm font-medium text-gray-700 mb-1">Telephone</label>
-                    {{ form.phone }}
-                    {% if form.phone.errors %}
-                    <p class="mt-1 text-xs text-red-500">{{ form.phone.errors.0 }}</p>
-                    {% endif %}
-                </div>
-
-                <div>
-                    <label for="id_role" class="block text-sm font-medium text-gray-700 mb-1">Role</label>
-                    {{ form.role }}
-                    {% if form.role.errors %}
-                    <p class="mt-1 text-xs text-red-500">{{ form.role.errors.0 }}</p>
-                    {% endif %}
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label for="id_password1" class="block text-sm font-medium text-gray-700 mb-1">Mot de passe</label>
-                        {{ form.password1 }}
-                        {% if form.password1.errors %}
-                        <p class="mt-1 text-xs text-red-500">{{ form.password1.errors.0 }}</p>
-                        {% endif %}
-                    </div>
-                    <div>
-                        <label for="id_password2" class="block text-sm font-medium text-gray-700 mb-1">Confirmer le mot de passe</label>
-                        {{ form.password2 }}
-                        {% if form.password2.errors %}
-                        <p class="mt-1 text-xs text-red-500">{{ form.password2.errors.0 }}</p>
-                        {% endif %}
-                    </div>
-                </div>
-
-                <button type="submit"
-                    class="w-full bg-primary-500 text-white py-3 rounded-xl font-semibold hover:bg-primary-600 transition">
-                    Creer mon compte
-                </button>
-            </form>
-
-            <p class="mt-6 text-center text-sm text-gray-500">
-                Deja inscrit ?
-                <a href="{% url 'users:login' %}" class="text-primary-500 font-medium hover:underline">Se connecter</a>
-            </p>
+<div class="py-4">
+    <div class="card-m3 p-6">
+        <div class="text-center mb-6">
+            <span class="material-symbols-outlined text-primary text-[2.5rem] mb-2" style="font-variation-settings: 'FILL' 1;">person_add</span>
+            <h1 class="font-headline text-2xl font-extrabold text-on-surface">Créer un compte</h1>
+            <p class="font-body text-sm text-on-surface-variant mt-1">Rejoignez HealthFlow en quelques étapes</p>
         </div>
+
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block font-label text-sm font-medium text-on-surface mb-1.5">Prénom</label>
+                    {{ form.first_name }}
+                    {% if form.first_name.errors %}<p class="font-label text-xs text-error mt-1">{{ form.first_name.errors.0 }}</p>{% endif %}
+                </div>
+                <div>
+                    <label class="block font-label text-sm font-medium text-on-surface mb-1.5">Nom</label>
+                    {{ form.last_name }}
+                    {% if form.last_name.errors %}<p class="font-label text-xs text-error mt-1">{{ form.last_name.errors.0 }}</p>{% endif %}
+                </div>
+            </div>
+
+            <div>
+                <label class="block font-label text-sm font-medium text-on-surface mb-1.5">Nom d'utilisateur</label>
+                {{ form.username }}
+                {% if form.username.errors %}<p class="font-label text-xs text-error mt-1">{{ form.username.errors.0 }}</p>{% endif %}
+            </div>
+
+            <div>
+                <label class="block font-label text-sm font-medium text-on-surface mb-1.5">Email</label>
+                {{ form.email }}
+                {% if form.email.errors %}<p class="font-label text-xs text-error mt-1">{{ form.email.errors.0 }}</p>{% endif %}
+            </div>
+
+            <div>
+                <label class="block font-label text-sm font-medium text-on-surface mb-1.5">Téléphone</label>
+                {{ form.phone }}
+                {% if form.phone.errors %}<p class="font-label text-xs text-error mt-1">{{ form.phone.errors.0 }}</p>{% endif %}
+            </div>
+
+            <div>
+                <label class="block font-label text-sm font-medium text-on-surface mb-1.5">Rôle</label>
+                {{ form.role }}
+                {% if form.role.errors %}<p class="font-label text-xs text-error mt-1">{{ form.role.errors.0 }}</p>{% endif %}
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block font-label text-sm font-medium text-on-surface mb-1.5">Mot de passe</label>
+                    {{ form.password1 }}
+                    {% if form.password1.errors %}<p class="font-label text-xs text-error mt-1">{{ form.password1.errors.0 }}</p>{% endif %}
+                </div>
+                <div>
+                    <label class="block font-label text-sm font-medium text-on-surface mb-1.5">Confirmer</label>
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}<p class="font-label text-xs text-error mt-1">{{ form.password2.errors.0 }}</p>{% endif %}
+                </div>
+            </div>
+
+            <button type="submit" class="w-full h-12 bg-primary text-on-primary rounded-xl font-headline text-sm font-bold active:scale-[0.98] transition-transform shadow-sm">
+                Créer mon compte
+            </button>
+        </form>
+
+        <p class="mt-6 text-center font-body text-sm text-on-surface-variant">
+            Déjà inscrit ?
+            <a href="{% url 'users:login' %}" class="text-primary font-bold">Se connecter</a>
+        </p>
     </div>
 </div>
 {% endblock %}

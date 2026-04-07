@@ -2,30 +2,27 @@
 {% block title %}Créer ma pharmacie - HealthFlow{% endblock %}
 
 {% block content %}
-<div class="space-y-4">
+<div class="space-y-5">
     <div>
-        <h1 class="text-xl font-bold text-gray-900">Créer ma pharmacie</h1>
-        <p class="text-sm text-gray-400">Enregistrez votre officine pour gérer votre stock</p>
+        <h2 class="font-headline text-xl font-extrabold text-on-surface">Créer ma pharmacie</h2>
+        <p class="font-body text-sm text-on-surface-variant">Enregistrez votre officine pour gérer votre stock</p>
     </div>
 
-    <form method="post" class="card-soft bg-white p-5 space-y-4">
+    <form method="post" class="card-m3 p-5 space-y-4">
         {% csrf_token %}
-
         {% for field in form %}
         {% if not field.is_hidden %}
         <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">{{ field.label }}</label>
+            <label class="block font-label text-sm font-medium text-on-surface mb-1.5">{{ field.label }}</label>
             {{ field }}
-            {% if field.errors %}
-            <p class="text-red-500 text-xs mt-1">{{ field.errors.0 }}</p>
-            {% endif %}
+            {% if field.errors %}<p class="font-label text-xs text-error mt-1">{{ field.errors.0 }}</p>{% endif %}
         </div>
         {% else %}
         {{ field }}
         {% endif %}
         {% endfor %}
 
-        <button type="submit" class="w-full bg-primary-500 text-white py-3 rounded-xl font-semibold hover:bg-primary-600 transition">
+        <button type="submit" class="w-full h-12 bg-primary text-on-primary rounded-xl font-headline text-sm font-bold active:scale-[0.98] transition-transform shadow-sm">
             Créer ma pharmacie
         </button>
     </form>

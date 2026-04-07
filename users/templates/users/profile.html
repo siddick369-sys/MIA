@@ -1,103 +1,95 @@
 {% extends "base.html" %}
-
-{% block title %}Mon profil{% endblock %}
+{% block title %}Mon profil - HealthFlow{% endblock %}
 
 {% block content %}
-<div class="max-w-2xl mx-auto px-4 py-10">
-    <h1 class="text-2xl font-bold text-gray-800 mb-8">Mon profil</h1>
+<div class="space-y-5">
+    <h2 class="font-headline text-xl font-extrabold text-on-surface">Mon profil</h2>
 
-    {% if messages %}
-    <div class="mb-6 space-y-2">
-        {% for message in messages %}
-        <div class="px-4 py-3 rounded-xl text-sm
-            {% if message.tags == 'error' %}bg-red-50 text-red-600
-            {% elif message.tags == 'success' %}bg-green-50 text-green-600
-            {% else %}bg-blue-50 text-blue-600{% endif %}">
-            {{ message }}
-        </div>
-        {% endfor %}
-    </div>
-    {% endif %}
-
-    <!-- User info card -->
-    <div class="card-soft bg-white rounded-2xl shadow-soft p-6 mb-8">
+    <!-- User Info Card -->
+    <div class="card-m3 p-5">
         <div class="flex items-center gap-4 mb-4">
             {% if user.avatar %}
-            <img src="{{ user.avatar.url }}" alt="Avatar"
-                class="w-16 h-16 rounded-full object-cover border-2 border-primary-100">
+            <img src="{{ user.avatar.url }}" alt="Avatar" class="w-16 h-16 rounded-full object-cover border-2 border-primary-container">
             {% else %}
-            <div class="w-16 h-16 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 font-bold text-xl">
-                {{ user.first_name|default:user.username|first|upper }}
+            <div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center">
+                <span class="font-headline text-xl font-bold text-on-primary-container">{{ user.first_name|default:user.username|first|upper }}</span>
             </div>
             {% endif %}
             <div>
-                <h2 class="text-lg font-semibold text-gray-800">{{ user.get_full_name|default:user.username }}</h2>
-                <span class="inline-block mt-1 px-3 py-0.5 rounded-full text-xs font-medium bg-primary-50 text-primary-600">
+                <h3 class="font-headline text-lg font-bold text-on-surface">{{ user.get_full_name|default:user.username }}</h3>
+                <span class="inline-block mt-1 px-3 py-0.5 rounded-full text-[0.625rem] font-bold bg-primary-fixed/30 text-on-primary-fixed-variant uppercase tracking-widest">
                     {{ user.get_role_display }}
                 </span>
             </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-600">
-            <div><span class="font-medium text-gray-700">Nom d'utilisateur :</span> {{ user.username }}</div>
-            <div><span class="font-medium text-gray-700">Email :</span> {{ user.email }}</div>
-            <div><span class="font-medium text-gray-700">Telephone :</span> {{ user.phone|default:"Non renseigne" }}</div>
-            <div><span class="font-medium text-gray-700">Date de naissance :</span> {{ user.date_of_birth|default:"Non renseignee" }}</div>
+        <div class="grid grid-cols-2 gap-3">
+            <div>
+                <p class="font-label text-[0.625rem] text-outline uppercase tracking-widest">Utilisateur</p>
+                <p class="font-body text-sm text-on-surface mt-0.5">{{ user.username }}</p>
+            </div>
+            <div>
+                <p class="font-label text-[0.625rem] text-outline uppercase tracking-widest">Email</p>
+                <p class="font-body text-sm text-on-surface mt-0.5">{{ user.email|default:"-" }}</p>
+            </div>
+            <div>
+                <p class="font-label text-[0.625rem] text-outline uppercase tracking-widest">Téléphone</p>
+                <p class="font-body text-sm text-on-surface mt-0.5">{{ user.phone|default:"-" }}</p>
+            </div>
+            <div>
+                <p class="font-label text-[0.625rem] text-outline uppercase tracking-widest">Naissance</p>
+                <p class="font-body text-sm text-on-surface mt-0.5">{{ user.date_of_birth|date:"d/m/Y"|default:"-" }}</p>
+            </div>
         </div>
     </div>
 
-    <!-- Edit form card -->
-    <div class="card-soft bg-white rounded-2xl shadow-soft p-6">
-        <h2 class="text-lg font-semibold text-gray-800 mb-6">Modifier mes informations</h2>
+    <!-- Edit Form -->
+    <div class="card-m3 p-5">
+        <h3 class="font-headline text-sm font-bold uppercase tracking-wider text-on-surface-variant mb-4">Modifier mes informations</h3>
 
-        <form method="post" class="space-y-5">
+        <form method="post" class="space-y-4">
             {% csrf_token %}
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="grid grid-cols-2 gap-3">
                 <div>
-                    <label for="id_first_name" class="block text-sm font-medium text-gray-700 mb-1">Prenom</label>
+                    <label class="block font-label text-sm font-medium text-on-surface mb-1.5">Prénom</label>
                     {{ form.first_name }}
-                    {% if form.first_name.errors %}
-                    <p class="mt-1 text-xs text-red-500">{{ form.first_name.errors.0 }}</p>
-                    {% endif %}
+                    {% if form.first_name.errors %}<p class="font-label text-xs text-error mt-1">{{ form.first_name.errors.0 }}</p>{% endif %}
                 </div>
                 <div>
-                    <label for="id_last_name" class="block text-sm font-medium text-gray-700 mb-1">Nom</label>
+                    <label class="block font-label text-sm font-medium text-on-surface mb-1.5">Nom</label>
                     {{ form.last_name }}
-                    {% if form.last_name.errors %}
-                    <p class="mt-1 text-xs text-red-500">{{ form.last_name.errors.0 }}</p>
-                    {% endif %}
+                    {% if form.last_name.errors %}<p class="font-label text-xs text-error mt-1">{{ form.last_name.errors.0 }}</p>{% endif %}
                 </div>
             </div>
 
             <div>
-                <label for="id_phone" class="block text-sm font-medium text-gray-700 mb-1">Telephone</label>
+                <label class="block font-label text-sm font-medium text-on-surface mb-1.5">Téléphone</label>
                 {{ form.phone }}
-                {% if form.phone.errors %}
-                <p class="mt-1 text-xs text-red-500">{{ form.phone.errors.0 }}</p>
-                {% endif %}
+                {% if form.phone.errors %}<p class="font-label text-xs text-error mt-1">{{ form.phone.errors.0 }}</p>{% endif %}
             </div>
 
             <div>
-                <label for="id_date_of_birth" class="block text-sm font-medium text-gray-700 mb-1">Date de naissance</label>
+                <label class="block font-label text-sm font-medium text-on-surface mb-1.5">Date de naissance</label>
                 {{ form.date_of_birth }}
-                {% if form.date_of_birth.errors %}
-                <p class="mt-1 text-xs text-red-500">{{ form.date_of_birth.errors.0 }}</p>
-                {% endif %}
+                {% if form.date_of_birth.errors %}<p class="font-label text-xs text-error mt-1">{{ form.date_of_birth.errors.0 }}</p>{% endif %}
             </div>
 
             <div>
-                <label for="id_address" class="block text-sm font-medium text-gray-700 mb-1">Adresse</label>
+                <label class="block font-label text-sm font-medium text-on-surface mb-1.5">Adresse</label>
                 {{ form.address }}
-                {% if form.address.errors %}
-                <p class="mt-1 text-xs text-red-500">{{ form.address.errors.0 }}</p>
-                {% endif %}
+                {% if form.address.errors %}<p class="font-label text-xs text-error mt-1">{{ form.address.errors.0 }}</p>{% endif %}
             </div>
 
-            <button type="submit"
-                class="w-full bg-primary-500 text-white py-3 rounded-xl font-semibold hover:bg-primary-600 transition">
-                Enregistrer les modifications
+            <button type="submit" class="w-full h-12 bg-primary text-on-primary rounded-xl font-headline text-sm font-bold active:scale-[0.98] transition-transform shadow-sm">
+                Enregistrer
             </button>
         </form>
     </div>
+
+    <!-- Logout -->
+    <a href="{% url 'users:logout' %}" class="block w-full h-12 bg-error-container text-on-error-container rounded-xl font-headline text-sm font-bold flex items-center justify-center active:scale-[0.98] transition-transform">
+        <span class="material-symbols-outlined text-[1.2rem] mr-2">logout</span>
+        Se déconnecter
+    </a>
 </div>
 {% endblock %}

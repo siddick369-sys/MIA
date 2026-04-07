@@ -1,85 +1,78 @@
 {% extends "base.html" %}
-
 {% block title %}{{ clinic.name }} - DocRendezVous{% endblock %}
 
 {% block content %}
-<div class="space-y-6">
+<div class="space-y-5">
 
-    <!-- Back -->
-    <a href="{% url 'booking:clinics' %}" class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-primary-600 transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+    <a href="{% url 'booking:clinics' %}" class="inline-flex items-center gap-1 text-sm text-primary font-medium">
+        <span class="material-symbols-outlined text-[1.2rem]">arrow_back</span>
         Retour
     </a>
 
     <!-- Step Indicator -->
     <div class="flex items-center justify-center gap-3">
         <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-full bg-accent-500 text-white flex items-center justify-center text-sm font-bold">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-sm font-bold">
+                <span class="material-symbols-outlined text-[1rem]">check</span>
             </div>
-            <span class="text-xs font-medium text-accent-600">Clinique</span>
+            <span class="font-label text-xs font-bold text-primary">Clinique</span>
         </div>
-        <div class="w-8 h-px bg-primary-300"></div>
+        <div class="w-8 h-px bg-primary/40"></div>
         <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-full bg-primary-500 text-white flex items-center justify-center text-sm font-bold">2</div>
-            <span class="text-xs font-medium text-primary-600">Médecin</span>
+            <div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-sm font-bold">2</div>
+            <span class="font-label text-xs font-bold text-primary">Médecin</span>
         </div>
-        <div class="w-8 h-px bg-gray-300"></div>
+        <div class="w-8 h-px bg-outline-variant"></div>
         <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-400 flex items-center justify-center text-sm font-bold">3</div>
-            <span class="text-xs text-gray-400">Confirmer</span>
+            <div class="w-8 h-8 rounded-full bg-surface-container-high text-outline flex items-center justify-center text-sm font-bold">3</div>
+            <span class="font-label text-xs text-outline">Confirmer</span>
         </div>
     </div>
 
     <!-- Clinic Header -->
-    <div class="bg-white card-soft p-5">
+    <div class="card-m3 p-5">
         <div class="flex items-start gap-4">
-            <div class="w-14 h-14 bg-primary-100 rounded-2xl flex items-center justify-center flex-shrink-0">
-                <svg class="w-7 h-7 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-                </svg>
+            <div class="w-14 h-14 bg-primary-container rounded-2xl flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-on-primary-container text-[1.5rem]" style="font-variation-settings: 'FILL' 1;">local_hospital</span>
             </div>
             <div>
-                <h1 class="text-lg font-bold text-gray-900">{{ clinic.name }}</h1>
-                <p class="text-sm text-gray-500 mt-1">{{ clinic.address }}</p>
+                <h1 class="font-headline text-lg font-extrabold text-on-surface">{{ clinic.name }}</h1>
+                <p class="font-body text-sm text-on-surface-variant mt-1">{{ clinic.address }}</p>
                 {% if clinic.phone %}
-                <p class="text-sm text-primary-600 mt-1">{{ clinic.phone }}</p>
+                <p class="font-body text-sm text-primary mt-1">{{ clinic.phone }}</p>
                 {% endif %}
             </div>
         </div>
         {% if clinic.description %}
-        <p class="text-sm text-gray-600 mt-4 leading-relaxed">{{ clinic.description }}</p>
+        <p class="font-body text-sm text-on-surface-variant mt-4 leading-relaxed">{{ clinic.description }}</p>
         {% endif %}
     </div>
 
     <!-- Doctors -->
     <div>
-        <h2 class="text-sm font-semibold text-gray-700 mb-3">Choisissez un médecin</h2>
+        <h3 class="font-headline text-sm font-bold uppercase tracking-wider text-on-surface-variant mb-3">Choisissez un médecin</h3>
         <div class="space-y-3">
             {% for doctor in doctors %}
-            <a href="{% url 'booking:doctor_slots' doctor.pk %}" class="block bg-white card-soft p-4 hover:shadow-md transition">
+            <a href="{% url 'booking:doctor_slots' doctor.pk %}" class="group flex items-center justify-between p-4 bg-surface-container-low rounded-xl hover:bg-surface-container transition-colors">
                 <div class="flex items-center gap-4">
-                    <!-- Photo placeholder -->
-                    <div class="w-12 h-12 bg-gradient-to-br from-primary-200 to-primary-300 rounded-full flex items-center justify-center flex-shrink-0">
-                        <span class="text-primary-700 font-bold text-sm">{{ doctor.user.first_name|first }}{{ doctor.user.last_name|first }}</span>
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary-fixed-dim to-primary-container rounded-full flex items-center justify-center flex-shrink-0">
+                        <span class="text-on-primary-container font-bold text-sm">{{ doctor.user.first_name|first }}{{ doctor.user.last_name|first }}</span>
                     </div>
-                    <div class="flex-1 min-w-0">
-                        <h3 class="font-semibold text-gray-900 text-sm">Dr. {{ doctor.user.get_full_name }}</h3>
-                        <p class="text-xs text-primary-600 mt-0.5">{{ doctor.specialty }}</p>
-                        <p class="text-xs text-gray-500 mt-1">{{ doctor.consultation_fee|floatformat:0 }} FCFA</p>
+                    <div>
+                        <p class="font-headline font-bold text-sm text-on-surface">Dr. {{ doctor.user.get_full_name }}</p>
+                        <p class="font-label text-[0.6875rem] text-primary mt-0.5">{{ doctor.specialty }}</p>
+                        <p class="font-label text-[0.6875rem] text-on-surface-variant mt-0.5">{{ doctor.consultation_fee|floatformat:0 }} FCFA</p>
                     </div>
-                    <svg class="w-5 h-5 text-gray-300 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-                    </svg>
                 </div>
+                <span class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors">arrow_forward_ios</span>
             </a>
             {% empty %}
             <div class="text-center py-10">
-                <p class="text-sm text-gray-400">Aucun médecin disponible dans cette clinique</p>
+                <span class="material-symbols-outlined text-outline/30 text-[2.5rem] mb-2">person_off</span>
+                <p class="font-body text-sm text-on-surface-variant">Aucun médecin disponible</p>
             </div>
             {% endfor %}
         </div>
     </div>
-
 </div>
 {% endblock %}
