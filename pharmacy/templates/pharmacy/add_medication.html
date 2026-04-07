@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Nouveau médicament - HealthFlow{% endblock %}
+
+{% block content %}
+<div class="space-y-4">
+    <div class="flex items-center gap-3">
+        <a href="{% url 'pharmacy:add_stock' %}" class="w-9 h-9 bg-gray-100 rounded-xl flex items-center justify-center">
+            <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <div>
+            <h1 class="text-xl font-bold text-gray-900">Nouveau médicament</h1>
+            <p class="text-sm text-gray-400">Ajouter un médicament à la base</p>
+        </div>
+    </div>
+
+    <form method="post" class="card-soft bg-white p-5 space-y-4">
+        {% csrf_token %}
+
+        {% for field in form %}
+        <div>
+            {% if field.name == "requires_prescription" %}
+            <label class="flex items-center gap-3 cursor-pointer">
+                {{ field }}
+                <span class="text-sm font-medium text-gray-700">{{ field.label }}</span>
+            </label>
+            {% else %}
+            <label class="block text-sm font-medium text-gray-700 mb-1">{{ field.label }}</label>
+            {{ field }}
+            {% endif %}
+            {% if field.errors %}<p class="text-red-500 text-xs mt-1">{{ field.errors.0 }}</p>{% endif %}
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="w-full bg-accent-500 text-white py-3 rounded-xl font-semibold hover:bg-accent-600 transition">
+            Créer le médicament
+        </button>
+    </form>
+</div>
+{% endblock %}
